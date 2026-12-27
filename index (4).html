@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#10B981" id="meta-theme-color" />
+  <title>GramerYolu Pro v2 — B2 Kişisel İngilizce Koçun</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2310B981'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='88' fill='white'%3EGP%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22GramerYolu%20Pro%20v2%22%2C%22short_name%22%3A%22GramerYolu%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%2310B981%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2744%27%2520fill%3D%27%252310B981%27%2F%253E%253Ctext%2520x%3D%2750%2525%27%2520y%3D%2754%2525%27%2520dominant-baseline%3D%27middle%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%2788%27%2520fill%3D%27white%27%253EGP%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; overscroll-behavior-y: contain; }
+    .btn-3d { min-height: 46px; transition: transform 0.08s ease, border-bottom-width 0.08s ease, opacity 0.15s ease; }
+    .btn-3d:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 1px !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); } 50% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); } }
+    .mic-listening { animation: micPulse 1.2s infinite; }
+    .tap-word { display: inline-block; cursor: pointer; border-bottom: 1.5px dotted rgba(99, 102, 241, 0.45); border-radius: 4px; padding: 0 1px; transition: background-color 0.15s; }
+    .tap-word:hover, .tap-word:active { background-color: rgba(99, 102, 241, 0.16); }
+    .card-flip-wrap { perspective: 1000px; }
+    .card-flip-inner { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .card-flipped { transform: rotateY(180deg); }
+    .card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .card-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-200 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased">
+
+  <!-- PIN LOCK OVERLAY -->
+  <div id="pin-overlay" class="hidden fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-md flex items-center justify-center p-5">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-[340px] rounded-3xl p-6 text-center shadow-2xl border-2 border-slate-200 dark:border-slate-700">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-black text-2xl flex items-center justify-center mb-3">🔒</div>
+      <h2 class="text-lg font-extrabold">GramerYolu Pro Kilitli</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">4 haneli PIN kodunu gir</p>
+      <div id="pin-dots" class="flex justify-center gap-3 my-4">
+        <span class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        <span class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        <span class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        <span class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+      </div>
+      <p id="pin-err" class="hidden text-xs font-bold text-rose-500 mb-2">Hatalı PIN! Tekrar dene.</p>
+      <div class="grid grid-cols-3 gap-2.5 mt-2">
+        <button onclick="pinPress('1')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">1</button>
+        <button onclick="pinPress('2')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">2</button>
+        <button onclick="pinPress('3')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">3</button>
+        <button onclick="pinPress('4')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">4</button>
+        <button onclick="pinPress('5')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">5</button>
+        <button onclick="pinPress('6')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">6</button>
+        <button onclick="pinPress('7')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">7</button>
+        <button onclick="pinPress('8')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">8</button>
+        <button onclick="pinPress('9')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">9</button>
+        <button onclick="pinClear()" class="h-14 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 font-bold text-xs">Temizle</button>
+        <button onclick="pinPress('0')" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-xl active:scale-95">0</button>
+        <button onclick="pinBack()" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-lg">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE APP SHELL -->
+  <div id="app" class="max-w-[480px] mx-auto min-h-screen bg-[#F8FAFC] dark:bg-slate-900 shadow-2xl relative flex flex-col">
+
+    <!-- TOP STATUS BAR -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b-2 border-slate-200 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 border-b-4 border-emerald-700 flex items-center justify-center text-white font-black text-sm">GP</div>
+        <div>
+          <div class="font-extrabold text-sm leading-tight tracking-tight">GramerYolu <span class="text-emerald-500">v2</span></div>
+          <div id="hdr-level-badge" class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">Modül 1 • A1</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 px-2 py-1 rounded-full" title="Günlük Seri">
+          <span class="text-xs">🔥</span>
+          <span id="hdr-streak" class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">1</span>
+        </div>
+        <div class="flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-2 py-1 rounded-full" title="Toplam XP">
+          <span class="text-xs">⭐</span>
+          <span id="hdr-xp" class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
+        </div>
+        <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm" title="Tema" id="hdr-theme-btn">🌙</button>
+        <button onclick="openSettingsModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm" title="Ayarlar">⚙️</button>
+      </div>
+    </header>
+
+    <!-- IN-APP BROWSER WARNING -->
+    <div id="inapp-warning" class="hidden bg-amber-500 text-white px-4 py-2 text-xs font-bold flex items-center justify-between gap-2">
+      <span>⚠️ Mikrofonun sorunsuz çalışması için sağ üstten "Chrome'da Aç" seçeneğini kullan.</span>
+      <button onclick="this.parentElement.classList.add('hidden')" class="font-black px-1">✕</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="flex-1 px-4 pt-4 pb-28 overflow-y-auto"></main>
+
+    <!-- FIXED 5-TAB BOTTOM NAVIGATION -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white dark:bg-slate-900 border-t-2 border-slate-200 dark:border-slate-800 px-1 py-1.5 z-30 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl w-1/5 min-h-[52px]">
+        <span class="text-lg">🏠</span><span class="text-[10px] font-extrabold mt-0.5">Ana Sayfa</span>
+      </button>
+      <button onclick="switchTab('roadmap')" id="nav-roadmap" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl w-1/5 min-h-[52px]">
+        <span class="text-lg">🗺️</span><span class="text-[10px] font-extrabold mt-0.5">Yol</span>
+      </button>
+      <button onclick="switchTab('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl w-1/5 min-h-[52px]">
+        <span class="text-lg">🎯</span><span class="text-[10px] font-extrabold mt-0.5">Pratik</span>
+      </button>
+      <button onclick="switchTab('ai')" id="nav-ai" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl w-1/5 min-h-[52px]">
+        <span class="text-lg">🎙️</span><span class="text-[10px] font-extrabold mt-0.5">Sesli AI</span>
+      </button>
+      <button onclick="switchTab('cards_report')" id="nav-cards_report" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl w-1/5 min-h-[52px] relative">
+        <span class="text-lg">🗂️</span><span class="text-[10px] font-extrabold mt-0.5">Kart/Rapor</span>
+        <span id="nav-badge" class="hidden absolute top-1 right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 rounded-full">0</span>
+      </button>
+    </nav>
+
+    <!-- TAP-TO-TRANSLATE POPUP -->
+    <div id="word-popup" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[440px] bg-slate-900 dark:bg-slate-800 text-white rounded-3xl p-4 shadow-2xl border-2 border-indigo-500">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="wp-word" class="text-lg font-black text-emerald-400">word</span>
+            <button id="wp-speak" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold">🔊</button>
+          </div>
+          <div id="wp-meaning" class="text-sm font-semibold text-slate-200 mt-1">Anlamı yükleniyor...</div>
+        </div>
+        <button onclick="closeWordPopup()" class="w-8 h-8 rounded-full bg-white/10 font-bold text-xs">✕</button>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="wp-add-btn" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-extrabold text-xs">+ Kişisel Kartlarıma Ekle</button>
+      </div>
+    </div>
+
+    <!-- UNIT DETAIL MODAL -->
+    <div id="unit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border-t-4 border-emerald-500">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
+          <div>
+            <span id="um-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 rounded-full">Ünite</span>
+            <h3 id="um-title" class="text-base font-extrabold mt-1">Ünite Başlığı</h3>
+          </div>
+          <button onclick="closeUnitModal()" class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 font-bold">✕</button>
+        </div>
+        <div id="um-body" class="p-5 overflow-y-auto space-y-3.5 text-sm"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-t-4 border-indigo-500">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
+          <h3 class="text-base font-extrabold">⚙️ Ayarlar & Yedekleme</h3>
+          <button onclick="closeSettingsModal()" class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 font-bold">✕</button>
+        </div>
+        <div id="settings-body" class="p-5 overflow-y-auto space-y-4 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- CUSTOM DIALOG -->
+    <div id="dialog-modal" class="hidden fixed inset-0 z-[90] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-[360px] rounded-3xl p-5 shadow-2xl border-2 border-slate-200 dark:border-slate-700">
+        <h3 id="dlg-title" class="text-base font-extrabold">Bilgi</h3>
+        <p id="dlg-message" class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed whitespace-pre-line"></p>
+        <div id="dlg-actions" class="mt-5 flex gap-2 justify-end"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[95] bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold px-4 py-2.5 rounded-2xl shadow-xl max-w-[90%] text-center"></div>
+  </div>
+
+  <!-- HARİCİ HAFIZA & İÇERİK DEPOSU -->
+  <script src="./data.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. DATA LOADER CHECK & REFERENCES
+    // =========================================================================
+    const DATA = window.GY_DATA || null;
+    const MODULES = DATA ? DATA.MODULES : [];
+    const UNITS = DATA ? DATA.UNITS : [];
+    const DECKS = DATA ? DATA.DECKS : {};
+    const MINI_DICT = DATA ? DATA.MINI_DICT : {};
+    const PASSAGES = DATA ? DATA.PASSAGES : [];
+    const WRITING_TASKS = DATA ? DATA.WRITING_TASKS : [];
+    const SHADOW_ITEMS = DATA ? DATA.SHADOW_ITEMS : [];
+    const ROLEPLAYS = DATA ? DATA.ROLEPLAYS : [];
+    const MCQ_BANK = DATA ? DATA.MCQ_BANK : {};
+    const TRANS_BANK = DATA ? DATA.TRANS_BANK : {};
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function escJs(s) {
+      return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+    }
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // 2. NON-REPEATING QUESTION & NATURAL TRANSLATION ENGINE
+    // =========================================================================
+    function generateUnitMCQ(unitId, count = 20) {
+      const u = UNITS.find(x => x.id === unitId) || UNITS[0];
+      const ownRaw = MCQ_BANK[u.qType] || [];
+      const makeObj = (arr, uid, errCat, idx) => ({
+        id: `u${uid}_q${idx}_${Math.random().toString(36).slice(2, 6)}`,
+        unitId: uid,
+        q: arr[0],
+        options: shuffle([arr[1], ...arr[2].slice(0, 3)]),
+        answer: arr[1],
+        exp: arr[3],
+        errCat
+      });
+
+      const list = shuffle(ownRaw).map((r, i) => makeObj(r, u.id, u.errCat, i));
+
+      // If more requested than own curated bank, pad with non-repeating review questions from same/previous units (no duplicate loop!)
+      if (list.length < count) {
+        const seenQ = new Set(list.map(x => x.q));
+        const neighborUnits = shuffle(UNITS.filter(x => x.id !== u.id && x.id <= Math.max(u.id, 6)));
+        for (const nu of neighborUnits) {
+          for (const r of shuffle(MCQ_BANK[nu.qType] || [])) {
+            if (!seenQ.has(r[0])) {
+              seenQ.add(r[0]);
+              list.push({ ...makeObj(r, nu.id, nu.errCat, list.length), q: `[Tekrar • ${nu.code}] ${r[0]}` });
+              if (list.length >= count) break;
+            }
+          }
+          if (list.length >= count) break;
+        }
+      }
+      return list.slice(0, count);
+    }
+
+    function generateUnitTrans(unitId, count = 15) {
+      const u = UNITS.find(x => x.id === unitId) || UNITS[0];
+      const own = (TRANS_BANK[u.qType] || []).map(([en, tr]) => ({ en, tr, unitId: u.id, tag: u.code }));
+      const list = shuffle(own);
+      const seen = new Set(list.map(x => x.en));
+      if (list.length < count) {
+        const prev = shuffle(UNITS.filter(x => x.id !== u.id && x.id <= Math.max(u.id, 6)));
+        for (const nu of prev) {
+          for (const [en, tr] of shuffle(TRANS_BANK[nu.qType] || [])) {
+            if (!seen.has(en)) {
+              seen.add(en);
+              list.push({ en, tr, unitId: nu.id, tag: `Tekrar • ${nu.code}` });
+              if (list.length >= count) break;
+            }
+          }
+          if (list.length >= count) break;
+        }
+      }
+      return list.slice(0, count);
+    }
+
+    // =========================================================================
+    // 3. PERSISTENT STATE (100% BACKWARD COMPATIBLE WITH v1)
+    // =========================================================================
+    const STORE_KEY = 'grameryolu_pro_v1';
+    const DEFAULT_STATE = {
+      xp: 0,
+      streak: 1,
+      lastDate: new Date().toISOString().slice(0, 10),
+      completedUnits: [],
+      unitScores: {},
+      dailyTasks: { srs: 0, quiz: 0, shadow: 0, chat: 0, write: 0, rewarded: {} },
+      totalAnswered: 0,
+      totalCorrect: 0,
+      blitzHigh: 0,
+      errorCategories: {},
+      mistakes: [],
+      srs: {},
+      customCards: [],
+      savedSession: null,
+      aiReport: null,
+      savedAiHistory: [],
+      savedWritings: {},
+      settings: {
+        apiKey: '',
+        accent: 'en-US',
+        rate: 1.0,
+        freeRoam: false,
+        darkMode: false,
+        pinEnabled: false,
+        pinCode: ''
+      }
+    };
+
+    let state = loadState();
+    let currentTab = 'home';
+    let pinBuffer = '';
+
+    // Practice Runtime
+    let activeQuiz = null;
+    let practiceSub = 'cumulative'; // 'cumulative' | 'passage' | 'writing' | 'shadow' | 'blitz'
+    let cumRangeEnd = 10;
+    let selectedPassageId = PASSAGES[0]?.id || 'b2_1';
+    let passageMode = 'translate'; // 'translate' | 'summary'
+    let passageEval = null;
+    let selectedWritingId = WRITING_TASKS[0]?.id || 'w1';
+    let writingEval = null;
+    let writingGuideOpen = false;
+    let shadowIdx = 0;
+    let shadowDictation = false;
+    let shadowRes = null;
+    let blitzOn = false, blitzSec = 60, blitzPts = 0, blitzCombo = 0, blitzTimer = null, blitzQ = null;
+
+    // AI Chat Runtime
+    let aiMode = 'level';
+    let aiRoleId = 'cafe';
+    let aiUnitId = 1;
+    let aiHandsFree = false;
+    let aiHistory = Array.isArray(state.savedAiHistory) && state.savedAiHistory.length ? state.savedAiHistory : [];
+    let aiLoading = false;
+    let aiHintBox = '';
+
+    // Cards/Report Runtime
+    let crSub = 'cards';
+    let activeDeck = 'b2_daily';
+    let cardSearch = '';
+    let cardReverse = false;
+    let cardFlipped = false;
+    let currentCardId = null;
+
+    // Speech Rec
+    let activeRec = null, isListening = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const p = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...p,
+          dailyTasks: { ...DEFAULT_STATE.dailyTasks, ...(p.dailyTasks || {}) },
+          settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) }
+        };
+      } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeader();
+    }
+
+    function checkDailyReset() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastDate !== today) {
+        const diff = Math.round((new Date(today) - new Date(state.lastDate)) / 86400000);
+        state.streak = diff === 1 ? state.streak + 1 : 1;
+        state.dailyTasks = { srs: 0, quiz: 0, shadow: 0, chat: 0, write: 0, rewarded: {} };
+        state.lastDate = today;
+        saveState();
+      }
+    }
+
+    function trackDailyTask(key, inc = 1) {
+      state.dailyTasks[key] = (state.dailyTasks[key] || 0) + inc;
+      const targets = { srs: 10, quiz: 5, shadow: 1, chat: 2, write: 1 };
+      if (state.dailyTasks[key] >= (targets[key] || 99) && !state.dailyTasks.rewarded[key]) {
+        state.dailyTasks.rewarded[key] = true;
+        state.xp += 25;
+        showToast('🎉 Günlük görev tamamlandı! +25 XP');
+      }
+      saveState();
+    }
+
+    function getActiveModule() {
+      if (!MODULES.length) return { id: 1, name: 'Modül 1', level: 'A1', range: '' };
+      const maxDone = state.completedUnits.length ? Math.max(...state.completedUnits) : 0;
+      if (maxDone >= 23) return MODULES[3];
+      if (maxDone >= 16) return MODULES[2];
+      if (maxDone >= 9) return MODULES[1];
+      return MODULES[0];
+    }
+
+    // =========================================================================
+    // 4. GEMINI API (PROVEN AUTO MODEL DISCOVERY + GEMMA 4 & THINKING SAFE)
+    // =========================================================================
+    let activeGeminiModel = null;
+    let activeGeminiKeyUsed = '';
+    let discoveredModelsCache = null;
+
+    function buildJsonInstruction(schema) {
+      if (!schema) return '';
+      if (schema.type === 'ARRAY' && schema.items?.properties) {
+        const keys = Object.keys(schema.items.properties).join(', ');
+        return `\n\nÖNEMLİ: Yanıtını SADECE geçerli bir JSON dizisi (array) olarak ver. Açıklama veya markdown ekleme. Her eleman şu anahtarları içersin: ${keys}.`;
+      }
+      if (schema.properties) {
+        const desc = Object.entries(schema.properties).map(([k, v]) => `"${k}": (${v.type})`).join(', ');
+        return `\n\nÖNEMLİ: Yanıtını SADECE geçerli bir JSON nesnesi olarak ver. Başka hiçbir metin veya markdown kod bloğu ekleme. Gerekli alanlar: { ${desc} }.`;
+      }
+      return '\n\nÖNEMLİ: Yanıtını SADECE geçerli JSON olarak ver.';
+    }
+
+    function parseGeminiJson(rawTxt, schema) {
+      const cleaned = (rawTxt || '').replace(/```json\s*|```/gi, '').trim();
+      try { return JSON.parse(cleaned); } catch (_) {}
+      const wantArray = schema && schema.type === 'ARRAY';
+      const openCh = wantArray ? '[' : '{';
+      const closeCh = wantArray ? ']' : '}';
+      const start = cleaned.indexOf(openCh);
+      const end = cleaned.lastIndexOf(closeCh);
+      if (start !== -1 && end > start) return JSON.parse(cleaned.slice(start, end + 1));
+      throw new Error('JSON ayrıştırılamadı');
+    }
+
+    function extractCandidateText(data) {
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const nonThought = parts.filter(p => typeof p.text === 'string' && !p.thought);
+      const chosen = nonThought.length ? nonThought : parts.filter(p => typeof p.text === 'string');
+      return chosen.map(p => p.text).join('\n').trim();
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 24000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } catch (e) {
+        if (e.name === 'AbortError') throw new Error('Zaman aşımı (24 sn)');
+        throw e;
+      } finally { clearTimeout(timer); }
+    }
+
+    function rankModelName(name) {
+      const n = name.toLowerCase();
+      if (n === 'gemini-flash-latest') return 1;
+      if (n === 'gemini-2.5-flash-lite') return 2;
+      if (n === 'gemini-2.5-flash') return 3;
+      if (n === 'gemini-2.0-flash') return 4;
+      if (n.startsWith('gemini-') && n.includes('flash') && !n.includes('thinking')) return 5;
+      if (n.startsWith('gemini-') && n.includes('flash')) return 6;
+      if (n.startsWith('gemini-') && !n.includes('pro')) return 7;
+      if (n.startsWith('gemini-')) return 8;
+      if (n === 'gemma-4-26b-a4b-it') return 9;
+      if (n === 'gemma-4-31b-it') return 10;
+      if (n.startsWith('gemma-4')) return 11;
+      if (n.startsWith('gemma-3')) return 12;
+      return 20;
+    }
+
+    async function discoverCandidateModels(apiKey) {
+      if (discoveredModelsCache && activeGeminiKeyUsed === apiKey) return discoveredModelsCache;
+      const fallback = ['gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemma-4-26b-a4b-it', 'gemma-4-31b-it'];
+      try {
+        const res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`, { method: 'GET' }, 10000);
+        if (!res.ok) return fallback;
+        const data = await res.json();
+        const banned = ['tts', 'embedding', 'imagen', 'veo', 'aqa', 'robotics', 'computer-use', 'audio', 'image', 'live', 'bisheng', 'nano-banana'];
+        const found = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => (m.name || '').replace(/^models\//, ''))
+          .filter(name => name && !banned.some(b => name.toLowerCase().includes(b)));
+        if (found.length) {
+          discoveredModelsCache = [...new Set(found)].sort((a, b) => rankModelName(a) - rankModelName(b)).slice(0, 6);
+          activeGeminiKeyUsed = apiKey;
+          return discoveredModelsCache;
+        }
+      } catch (_) {}
+      return fallback;
+    }
+
+    async function callSingleModel(apiKey, model, prompt, systemInstruction, jsonSchema, plainMode = false) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const isGemma = model.toLowerCase().startsWith('gemma');
+      const usePlain = plainMode || isGemma;
+      let payload;
+      if (usePlain) {
+        const merged = (systemInstruction ? `${systemInstruction}\n\n` : '') + prompt + buildJsonInstruction(jsonSchema);
+        payload = { contents: [{ parts: [{ text: merged }] }] };
+      } else {
+        payload = { contents: [{ parts: [{ text: prompt }] }] };
+        if (systemInstruction && systemInstruction.trim()) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+        if (jsonSchema) payload.generationConfig = { responseMimeType: 'application/json', responseSchema: jsonSchema };
+      }
+      const res = await fetchWithTimeout(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }, 24000);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(`[${res.status}] ${data?.error?.message || 'HTTP ' + res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      const txt = extractCandidateText(data);
+      if (!txt) throw new Error('Boş yanıt döndü');
+      return jsonSchema ? parseGeminiJson(txt, jsonSchema) : txt;
+    }
+
+    async function callGemini(prompt, systemInstruction, jsonSchema = null) {
+      const apiKey = (state.settings.apiKey || '').trim();
+      if (!apiKey) throw new Error('API anahtarı boş. Ayarlardan (⚙️) anahtarını gir.');
+      if (activeGeminiKeyUsed !== apiKey) { activeGeminiModel = null; discoveredModelsCache = null; }
+      const discovered = await discoverCandidateModels(apiKey);
+      const candidates = activeGeminiModel ? [activeGeminiModel, ...discovered.filter(m => m !== activeGeminiModel)] : discovered;
+      const errors = [];
+      for (const model of candidates) {
+        try {
+          const result = await callSingleModel(apiKey, model, prompt, systemInstruction, jsonSchema, false);
+          activeGeminiModel = model; activeGeminiKeyUsed = apiKey;
+          return result;
+        } catch (err) {
+          if (err.status === 400 && !model.toLowerCase().startsWith('gemma')) {
+            try {
+              const retryRes = await callSingleModel(apiKey, model, prompt, systemInstruction, jsonSchema, true);
+              activeGeminiModel = model; activeGeminiKeyUsed = apiKey;
+              return retryRes;
+            } catch (err2) { errors.push(`${model}: ${err2.message}`); }
+          } else { errors.push(`${model}: ${err.message}`); }
+          if (err.status === 401 || err.status === 403) break;
+        }
+      }
+      throw new Error(errors[0] || 'Sunucuya ulaşılamadı.');
+    }
+
+    // =========================================================================
+    // 5. ANDROID TTS, SPEECH RECOGNITION & TAP-TO-TRANSLATE
+    // =========================================================================
+    function speak(text, customRate = null, onEndCb = null) {
+      if (!('speechSynthesis' in window)) { showToast('Sesli okuma desteklenmiyor.'); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const lang = state.settings.accent || 'en-US';
+      u.lang = lang;
+      u.rate = customRate || state.settings.rate || 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+      if (match) u.voice = match;
+      if (onEndCb) u.onend = onEndCb;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleMic(inputId, lang = null, btnId = null, onResultCb = null) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast('Mikrofon bu tarayıcıda yok. Android Chrome ile açın.'); return; }
+      if (isListening && activeRec) { activeRec.stop(); return; }
+      try {
+        const rec = new SR();
+        rec.lang = lang || state.settings.accent || 'en-US';
+        rec.interimResults = true;
+        rec.continuous = false;
+        activeRec = rec;
+        let finalT = '';
+        const btn = btnId ? document.getElementById(btnId) : null;
+        const inp = inputId ? document.getElementById(inputId) : null;
+        rec.onstart = () => {
+          isListening = true;
+          if (btn) btn.classList.add('mic-listening', 'bg-rose-500', 'text-white');
+          showToast(rec.lang.startsWith('tr') ? '🎤 Türkçe konuşun...' : '🎤 İngilizce konuşun...');
+        };
+        rec.onresult = (e) => {
+          let t = '';
+          for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+          finalT = t.trim();
+          if (inp) inp.value = finalT;
+        };
+        rec.onerror = (e) => showToast('Mikrofon: ' + (e.error === 'not-allowed' ? 'İzin verilmedi.' : e.error));
+        rec.onend = () => {
+          isListening = false; activeRec = null;
+          if (btn) btn.classList.remove('mic-listening', 'bg-rose-500', 'text-white');
+          if (onResultCb && finalT) onResultCb(finalT);
+        };
+        rec.start();
+      } catch (e) { showToast('Mikrofon başlatılamadı.'); }
+    }
+
+    function makeTappable(sentence) {
+      return String(sentence || '').split(/(\s+)/).map(tok => {
+        if (/^\s+$/.test(tok)) return tok;
+        const clean = tok.replace(/[^a-zA-Z']/g, '');
+        if (!clean) return escHtml(tok);
+        return `<span class="tap-word" onclick="event.stopPropagation(); tapTranslate('${escJs(clean)}')">${escHtml(tok)}</span>`;
+      }).join('');
+    }
+
+    window.tapTranslate = async function(word) {
+      const clean = word.toLowerCase();
+      document.getElementById('wp-word').textContent = word;
+      document.getElementById('wp-speak').onclick = () => speak(word);
+      document.getElementById('word-popup').classList.remove('hidden');
+
+      let meaning = MINI_DICT[clean] || MINI_DICT[clean.replace(/s$|es$|ed$|ing$/, '')];
+      if (!meaning) {
+        for (const dk of Object.values(DECKS)) {
+          const found = dk.cards.find(c => c.en.toLowerCase().split(/[\s(→]/)[0] === clean);
+          if (found) { meaning = found.tr; break; }
+        }
+      }
+      const mEl = document.getElementById('wp-meaning');
+      if (meaning) {
+        mEl.textContent = meaning;
+      } else {
+        mEl.textContent = '✨ Çevriliyor...';
+        try {
+          const tr = await callGemini(`"${word}" İngilizce kelimesinin en yaygın kısa Türkçe anlamını (maks 5 kelime) yaz.`, 'Sadece kısa Türkçe anlam yaz.');
+          mEl.textContent = tr.trim();
+        } catch (e) {
+          mEl.textContent = 'Sözlükte bulunamadı (API anahtarı kontrol et)';
+        }
+      }
+      document.getElementById('wp-add-btn').onclick = () => {
+        if (!state.customCards.some(c => c.en.toLowerCase() === clean)) {
+          state.customCards.unshift({ id: 'cc_' + Date.now(), en: word, tr: mEl.textContent, ex: '' });
+          saveState();
+        }
+        showToast(`⭐ "${word}" Kişisel Kartlarına eklendi!`);
+        closeWordPopup();
+      };
+    };
+    window.closeWordPopup = function() { document.getElementById('word-popup').classList.add('hidden'); };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tT);
+      window._tT = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function openDialog(title, msg, btns) {
+      document.getElementById('dlg-title').textContent = title;
+      document.getElementById('dlg-message').textContent = msg;
+      const act = document.getElementById('dlg-actions');
+      act.innerHTML = '';
+      btns.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = b.cls || 'px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold text-xs';
+        btn.textContent = b.label;
+        btn.onclick = () => { document.getElementById('dialog-modal').classList.add('hidden'); if (b.fn) b.fn(); };
+        act.appendChild(btn);
+      });
+      document.getElementById('dialog-modal').classList.remove('hidden');
+    }
+
+    // PIN Keypad & Theme
+    window.pinPress = function(d) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += d; updatePinDots();
+      if (pinBuffer.length === 4) {
+        if (pinBuffer === state.settings.pinCode) {
+          document.getElementById('pin-overlay').classList.add('hidden');
+          document.getElementById('pin-err').classList.add('hidden');
+          pinBuffer = '';
+        } else {
+          document.getElementById('pin-err').classList.remove('hidden');
+          pinBuffer = ''; setTimeout(updatePinDots, 300);
+        }
+      }
+    };
+    window.pinBack = function() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); };
+    window.pinClear = function() { pinBuffer = ''; updatePinDots(); };
+    function updatePinDots() {
+      document.querySelectorAll('#pin-dots span').forEach((el, i) => {
+        el.className = i < pinBuffer.length ? 'w-4 h-4 rounded-full bg-emerald-500 scale-110 transition' : 'w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700';
+      });
+    }
+    window.toggleDarkMode = function() { state.settings.darkMode = !state.settings.darkMode; applyTheme(); saveState(); };
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', !!state.settings.darkMode);
+      const btn = document.getElementById('hdr-theme-btn');
+      if (btn) btn.textContent = state.settings.darkMode ? '☀️' : '🌙';
+    }
+    function updateHeader() {
+      const mod = getActiveModule();
+      document.getElementById('hdr-level-badge').textContent = `Modül ${mod.id} • ${mod.level}`;
+      document.getElementById('hdr-streak').textContent = state.streak;
+      document.getElementById('hdr-xp').textContent = state.xp;
+      const b = document.getElementById('nav-badge');
+      if (state.mistakes.length > 0) { b.textContent = state.mistakes.length; b.classList.remove('hidden'); }
+      else b.classList.add('hidden');
+    }
+
+    window.switchTab = function(tab) {
+      if (blitzOn) stopBlitz(false);
+      closeWordPopup();
+      currentTab = tab;
+      ['home', 'roadmap', 'practice', 'ai', 'cards_report'].forEach(t => {
+        const el = document.getElementById('nav-' + t);
+        if (t === tab) {
+          el.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-600', 'dark:text-emerald-400');
+          el.classList.remove('text-slate-400');
+        } else {
+          el.classList.remove('bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-600', 'dark:text-emerald-400');
+          el.classList.add('text-slate-400');
+        }
+      });
+      if (tab === 'ai' && aiHistory.length === 0) initAiChat();
+      render();
+      document.getElementById('main-content').scrollTop = 0;
+    };
+
+    // =========================================================================
+    // 6. TAB 1: HOME & 10-MINUTE DAILY MISSION
+    // =========================================================================
+    function getAllDueCount() {
+      const now = Date.now();
+      let due = 0;
+      for (const dk of Object.values(DECKS)) {
+        for (const c of dk.cards) {
+          const rec = state.srs[c.id];
+          if (rec && rec.next <= now) due++;
+        }
+      }
+      for (const c of state.customCards) {
+        const rec = state.srs[c.id];
+        if (rec && rec.next <= now) due++;
+      }
+      return due;
+    }
+
+    function renderHome() {
+      const mod = getActiveModule();
+      const dt = state.dailyTasks;
+      const totalCards = Object.values(DECKS).reduce((s, d) => s + d.cards.length, 0) + state.customCards.length;
+      const learnedCnt = Object.keys(state.srs).length;
+      const dueCnt = getAllDueCount();
+      const vocabPct = totalCards ? Math.min(100, Math.round((learnedCnt / 250) * 100)) : 0;
+      const saved = state.savedSession;
+
+      const tasks = [
+        { k: 'srs', label: '10 SRS Kelime / B2 Kart Tekrarı', cur: Math.min(10, dt.srs || 0), max: 10, act: "crSub='cards'; switchTab('cards_report')" },
+        { k: 'quiz', label: '5 Ünite Testi veya Çeviri Sorusu', cur: Math.min(5, dt.quiz || 0), max: 5, act: "switchTab('roadmap')" },
+        { k: 'write', label: '1 B2 E-posta / Paragraf Yazma veya Okuma', cur: Math.min(1, dt.write || 0), max: 1, act: "practiceSub='writing'; switchTab('practice')" },
+        { k: 'shadow', label: '1 Gölgeleme / Dikte Pratiği', cur: Math.min(1, dt.shadow || 0), max: 1, act: "practiceSub='shadow'; switchTab('practice')" },
+        { k: 'chat', label: '2 Tur Sesli AI Sohbet (B2 Yükseltici)', cur: Math.min(2, dt.chat || 0), max: 2, act: "switchTab('ai')" }
+      ];
+
+      return `
+        <div class="bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-600 rounded-3xl p-5 text-white shadow-lg border-b-4 border-teal-800 mb-4">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">${mod.level} • ${mod.range}</span>
+              <h2 class="text-lg font-black mt-1.5">${mod.name}</h2>
+              <p class="text-xs text-emerald-50 mt-0.5">Ünite: ${state.completedUnits.length}/${UNITS.length} • Kart Havuzu: ${totalCards}</p>
+            </div>
+            <div class="text-3xl">🏆</div>
+          </div>
+          <div class="mt-3">
+            <div class="flex justify-between text-[11px] font-bold mb-1">
+              <span>Aktif SRS Kartları (${learnedCnt} çalışıldı${dueCnt ? ` • ${dueCnt} tekrar bekliyor` : ''})</span>
+              <span>%${vocabPct}</span>
+            </div>
+            <div class="w-full bg-black/25 h-2 rounded-full overflow-hidden">
+              <div class="bg-amber-300 h-full rounded-full transition-all" style="width:${vocabPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        ${saved ? `
+          <div class="bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700 rounded-3xl p-4 mb-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold text-amber-700 dark:text-amber-400 uppercase">⏸️ Yarım Kalan Oturum</div>
+              <div class="text-xs font-extrabold mt-0.5">${escHtml(saved.title)} (${saved.idx + 1}/${saved.items.length})</div>
+            </div>
+            <button onclick="resumeSavedSession()" class="px-4 py-2.5 rounded-2xl bg-amber-500 text-white font-extrabold text-xs btn-3d border-b-4 border-amber-700 whitespace-nowrap">Devam Et →</button>
+          </div>
+        ` : ''}
+
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-700 mb-4">
+          <h3 class="font-extrabold text-sm mb-3 flex items-center gap-1.5">🎯 Bugünün Üretim Odaklı Görevi</h3>
+          <div class="space-y-2">
+            ${tasks.map(t => {
+              const done = t.cur >= t.max;
+              return `
+                <button onclick="${t.act}" class="w-full flex items-center justify-between p-3 rounded-2xl border-2 transition text-left ${done ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800' : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700'}">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${done ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${done ? '✓' : '○'}</span>
+                    <span class="text-xs font-bold ${done ? 'line-through text-emerald-700 dark:text-emerald-300' : ''}">${t.label}</span>
+                  </div>
+                  <span class="text-[11px] font-extrabold ${done ? 'text-emerald-600' : 'text-slate-400'}">${t.cur}/${t.max}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="practiceSub='writing'; switchTab('practice')" class="p-4 rounded-3xl bg-violet-600 text-white font-extrabold text-xs btn-3d border-b-4 border-violet-800 text-left">
+            <div class="text-xl mb-1">✍️</div>
+            <div>B2 Yazma Stüdyosu</div>
+          </button>
+          <button onclick="practiceSub='passage'; switchTab('practice')" class="p-4 rounded-3xl bg-indigo-600 text-white font-extrabold text-xs btn-3d border-b-4 border-indigo-800 text-left">
+            <div class="text-xl mb-1">📖</div>
+            <div>B2 Okuma & Özet</div>
+          </button>
+          <button onclick="switchTab('ai')" class="p-4 rounded-3xl bg-emerald-500 text-white font-extrabold text-xs btn-3d border-b-4 border-emerald-700 text-left">
+            <div class="text-xl mb-1">🎙️</div>
+            <div>Sesli AI (B2 Yükseltici)</div>
+          </button>
+          <button onclick="crSub='cards'; switchTab('cards_report')" class="p-4 rounded-3xl bg-amber-500 text-white font-extrabold text-xs btn-3d border-b-4 border-amber-700 text-left">
+            <div class="text-xl mb-1">🗂️</div>
+            <div>Akıllı Kartlar (${totalCards})</div>
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. TAB 2: 4-MODULE ROADMAP (32 UNITS) & ENRICHED UNIT MODAL
+    // =========================================================================
+    function isUnitUnlocked(unitId) {
+      if (state.settings.freeRoam || unitId === 1 || unitId >= 30) return true;
+      return state.completedUnits.includes(unitId - 1) || state.completedUnits.includes(unitId);
+    }
+
+    function renderRoadmap() {
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-black">🗺️ Kitap 1–2 & B2 Yol Haritası</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${state.settings.freeRoam ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-700'}">
+            ${state.settings.freeRoam ? '🔓 Özgür Gezinti' : '🔒 Aşamalı + B2 Açık'}
+          </span>
+        </div>
+
+        <div class="space-y-5">
+          ${MODULES.map(m => {
+            const mUnits = UNITS.filter(u => u.mod === m.id);
+            const doneCnt = mUnits.filter(u => state.completedUnits.includes(u.id)).length;
+            return `
+              <div>
+                <div class="bg-slate-800 text-white rounded-2xl p-3.5 mb-2.5 flex items-center justify-between">
+                  <div>
+                    <div class="text-[10px] font-extrabold uppercase text-emerald-400">${m.level} • ${m.range}</div>
+                    <div class="text-sm font-extrabold">${m.name}</div>
+                  </div>
+                  <div class="text-xs font-black bg-white/15 px-2.5 py-1 rounded-xl">${doneCnt}/${mUnits.length}</div>
+                </div>
+                <div class="space-y-2.5">
+                  ${mUnits.map(u => {
+                    const unlocked = isUnitUnlocked(u.id);
+                    const done = state.completedUnits.includes(u.id);
+                    const score = state.unitScores[u.id] || 0;
+                    const isB2New = u.id >= 30;
+                    return `
+                      <button onclick="${unlocked ? `openUnitModal(${u.id})` : `showToast('🔒 Önce bir önceki üniteyi tamamla veya Ayarlardan Özgür Gezintiyi aç.')`}" class="w-full bg-white dark:bg-slate-800 rounded-3xl p-3.5 border-2 ${done ? 'border-emerald-400' : isB2New ? 'border-violet-300 dark:border-violet-700' : 'border-slate-200 dark:border-slate-700'} border-b-4 flex items-center gap-3 text-left ${unlocked ? '' : 'opacity-55'}">
+                        <div class="w-12 h-12 min-w-[48px] rounded-2xl ${done ? 'bg-emerald-500 text-white border-emerald-700' : isB2New ? 'bg-violet-100 dark:bg-violet-950 text-violet-600 border-violet-300 dark:border-violet-800' : unlocked ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-600 border-indigo-200 dark:border-indigo-800' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 border-slate-300'} border-b-4 flex items-center justify-center text-xl">
+                          ${unlocked ? u.icon : '🔒'}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase ${isB2New ? 'text-violet-600 dark:text-violet-400' : 'text-slate-400'}">${u.code}</span>
+                            ${score ? `<span class="text-[11px] font-black text-emerald-600">%${score}</span>` : ''}
+                          </div>
+                          <div class="text-sm font-extrabold truncate">${u.title}</div>
+                        </div>
+                        <span class="text-slate-300 font-black">›</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.openUnitModal = function(unitId) {
+      const u = UNITS.find(x => x.id === unitId);
+      if (!u) return;
+      const done = state.completedUnits.includes(u.id);
+      document.getElementById('um-badge').textContent = `Modül ${u.mod} • ${u.code}`;
+      document.getElementById('um-title').textContent = u.title;
+      document.getElementById('um-body').innerHTML = `
+        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3.5 border-2 border-slate-200 dark:border-slate-700">
+          <div class="text-[10px] font-extrabold uppercase text-emerald-600">📘 Cümle Çatısı</div>
+          <div class="font-extrabold text-xs mt-1 leading-relaxed">${escHtml(u.formula)}</div>
+        </div>
+        <div class="bg-amber-50 dark:bg-amber-950/40 rounded-2xl p-3.5 border-2 border-amber-200 dark:border-amber-800 text-xs leading-relaxed">
+          <span class="font-extrabold text-amber-700 dark:text-amber-400">💡 Püf Noktası:</span> ${escHtml(u.tip)}
+        </div>
+        ${Array.isArray(u.notes) && u.notes.length ? `
+          <div class="bg-indigo-50/70 dark:bg-indigo-950/30 rounded-2xl p-3.5 border border-indigo-200 dark:border-indigo-800 text-xs space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">📌 Kitaptan Derin Notlar</div>
+            ${u.notes.map(n => `<div class="leading-relaxed">• ${escHtml(n)}</div>`).join('')}
+          </div>
+        ` : ''}
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-extrabold uppercase text-slate-400">Örnekler (Dinlemek için 🔊, kelime çevirisi için kelimeye dokun)</div>
+          ${u.examples.map(([en, tr]) => `
+            <div class="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs flex justify-between items-center gap-2">
+              <div class="flex-1"><div class="font-bold">${makeTappable(en)}</div><div class="text-slate-500 mt-0.5">${escHtml(tr)}</div></div>
+              <button onclick="speak('${escJs(en)}')" class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 flex items-center justify-center">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="space-y-2 pt-2">
+          <button onclick="closeUnitModal(); startUnitMCQ(${u.id}, 15)" class="w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-xs btn-3d border-b-4 border-indigo-800">📝 Tekrarsız A-B-C-D Testi (15 Soru)</button>
+          <button onclick="closeUnitModal(); startUnitTrans(${u.id}, 12)" class="w-full py-3.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-xs btn-3d border-b-4 border-emerald-700">✍️ Doğal Çeviri & Sesli Pratik (12 Cümle)</button>
+          <button onclick="closeUnitModal(); aiMode='unit'; aiUnitId=${u.id}; initAiChat(); switchTab('ai');" class="w-full py-3 rounded-2xl bg-violet-600 text-white font-extrabold text-xs btn-3d border-b-4 border-violet-800">🎙️ Bu Üniteyle Sesli AI Sohbet Başlat</button>
+          <button onclick="toggleUnitComplete(${u.id})" class="w-full py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs">${done ? '✓ Tamamlandı (İşareti Kaldır)' : '✅ Üniteyi Tamamlandı İşaretle'}</button>
+        </div>
+      `;
+      document.getElementById('unit-modal').classList.remove('hidden');
+    };
+    window.closeUnitModal = function() { document.getElementById('unit-modal').classList.add('hidden'); };
+
+    window.toggleUnitComplete = function(unitId) {
+      if (state.completedUnits.includes(unitId)) state.completedUnits = state.completedUnits.filter(x => x !== unitId);
+      else state.completedUnits.push(unitId);
+      saveState(); closeUnitModal(); render();
+    };
+
+    // =========================================================================
+    // 8. QUIZ & SMART TRANSLATION ENGINE (NON-REPEATING + GEMINI GRADING)
+    // =========================================================================
+    window.startUnitMCQ = function(unitId, count = 15) {
+      const u = UNITS.find(x => x.id === unitId);
+      activeQuiz = {
+        type: 'mcq', title: `${u.code}: ${u.title}`, unitId, idx: 0, score: 0,
+        items: generateUnitMCQ(unitId, count), answered: false, lastOk: false, lastExp: ''
+      };
+      state.savedSession = activeQuiz; saveState();
+      currentTab = 'practice'; render();
+    };
+
+    window.startUnitTrans = function(unitId, count = 12) {
+      const u = UNITS.find(x => x.id === unitId);
+      const raw = generateUnitTrans(unitId, count);
+      const items = raw.map((r, i) => ({ ...r, skill: i % 2 === 0 ? 'write_tr2en' : 'write_en2tr' }));
+      activeQuiz = {
+        type: '4skill', title: `${u.code} Doğal Çeviri & Sesli`, unitId, idx: 0, score: 0,
+        items, answered: false, lastOk: false, lastExp: '', checking: false
+      };
+      state.savedSession = activeQuiz; saveState();
+      currentTab = 'practice'; render();
+    };
+
+    window.startCumulative30 = function(mode) {
+      const maxU = Math.max(1, Math.min(UNITS.length, cumRangeEnd));
+      const poolIds = [];
+      for (let i = 1; i <= maxU; i++) poolIds.push(i);
+      if (mode === 'mcq') {
+        let all = [], seen = new Set();
+        for (const id of shuffle(poolIds)) {
+          const u = UNITS.find(x => x.id === id);
+          for (const r of shuffle(MCQ_BANK[u.qType] || [])) {
+            if (!seen.has(r[0])) {
+              seen.add(r[0]);
+              all.push({ id: `c_${id}_${all.length}`, unitId: id, q: `[${u.code}] ${r[0]}`, options: shuffle([r[1], ...r[2].slice(0, 3)]), answer: r[1], exp: r[3], errCat: u.errCat });
+            }
+          }
+        }
+        activeQuiz = {
+          type: 'mcq', title: `Ünite 1–${maxU} Karma A-B-C-D (${Math.min(30, all.length)} Soru)`, unitId: null, idx: 0, score: 0,
+          items: shuffle(all).slice(0, 30), answered: false, lastOk: false, lastExp: ''
+        };
+      } else {
+        let all = [], seen = new Set();
+        for (const id of shuffle(poolIds)) {
+          const u = UNITS.find(x => x.id === id);
+          for (const [en, tr] of shuffle(TRANS_BANK[u.qType] || [])) {
+            if (!seen.has(en)) { seen.add(en); all.push({ en, tr, unitId: id, tag: u.code }); }
+          }
+        }
+        const skills = ['write_tr2en', 'speak_en', 'read_aloud', 'dictation'];
+        const items = shuffle(all).slice(0, 30).map((it, i) => ({ ...it, skill: skills[i % 4] }));
+        activeQuiz = {
+          type: '4skill', title: `Ünite 1–${maxU} 4 Becerili Karma (${items.length} Soru)`, unitId: null, idx: 0, score: 0,
+          items, answered: false, lastOk: false, lastExp: '', checking: false
+        };
+      }
+      state.savedSession = activeQuiz; saveState();
+      currentTab = 'practice'; render();
+    };
+
+    window.startWeaknessQuiz = function() {
+      if (state.mistakes.length === 0) { showToast('Hata kumbaran boş! Harika gidiyorsun.'); return; }
+      const items = state.mistakes.slice(0, 25).map(m => ({ en: m.en, tr: m.tr, unitId: m.unitId || 1, skill: 'write_tr2en', tag: m.errCat }));
+      activeQuiz = {
+        type: '4skill', title: `🎯 Zayıf Noktalarım (${items.length} Soru)`, unitId: null, idx: 0, score: 0,
+        items, answered: false, lastOk: false, lastExp: '', checking: false
+      };
+      currentTab = 'practice'; render();
+    };
+
+    window.resumeSavedSession = function() {
+      if (!state.savedSession) return;
+      activeQuiz = state.savedSession;
+      currentTab = 'practice'; render();
+    };
+
+    window.generateGeminiMCQSet = async function() {
+      if (!activeQuiz) return;
+      const u = UNITS.find(x => x.id === activeQuiz.unitId) || UNITS[0];
+      showToast('✨ Gemini bu üniteden 10 özgün soru hazırlıyor...');
+      const schema = {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            q: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } },
+            answer: { type: 'STRING' }, exp: { type: 'STRING' }
+          },
+          required: ['q', 'options', 'answer', 'exp']
+        }
+      };
+      try {
+        const res = await callGemini(`"${u.code}: ${u.title}" (${u.formula}) konusundan 10 adet birbirinden farklı, modern günlük hayata uygun A-B-C-D çoktan seçmeli soru üret. Her soruda tam 4 şık, doğru cevap (şıklarıyla birebir aynı metin) ve 1 cümle Türkçe açıklama olsun.`, 'Uzman B2 İngilizce öğretmenisin.', schema);
+        if (Array.isArray(res) && res.length) {
+          activeQuiz.items = res.map((x, i) => ({ ...x, id: 'g_' + Date.now() + '_' + i, unitId: u.id, errCat: u.errCat }));
+          activeQuiz.title = `✨ Gemini: ${u.code} (${res.length} Özgün Soru)`;
+          activeQuiz.idx = 0; activeQuiz.score = 0; activeQuiz.answered = false;
+          state.savedSession = activeQuiz; saveState();
+          showToast('🎉 Gemini özgün soru seti hazır!');
+          render();
+        }
+      } catch (e) {
+        showToast('❌ ' + (e.message || 'Gemini bağlantısı kurulamadı.'));
+      }
+    };
+
+    window.selectMcqOption = function(optIdx) {
+      if (!activeQuiz || activeQuiz.answered) return;
+      const item = activeQuiz.items[activeQuiz.idx];
+      const chosen = item.options[optIdx];
+      const ok = chosen === item.answer;
+      activeQuiz.answered = true; activeQuiz.lastOk = ok; activeQuiz.lastExp = item.exp;
+
+      state.totalAnswered++;
+      trackDailyTask('quiz', 1);
+      if (ok) { activeQuiz.score++; state.totalCorrect++; state.xp += 10; }
+      else {
+        const cat = item.errCat || 'Cümle Yapısı';
+        state.errorCategories[cat] = (state.errorCategories[cat] || 0) + 1;
+        if (!state.mistakes.some(m => m.en === item.q)) {
+          state.mistakes.unshift({ id: 'm_' + Date.now(), unitId: item.unitId, en: `${item.q} → ${item.answer}`, tr: item.exp, errCat: cat });
+        }
+      }
+      state.savedSession = activeQuiz; saveState(); render();
+    };
+
+    function normTxt(s) {
+      return (s || '').toLowerCase()
+        .replace(/don't/g, 'do not').replace(/doesn't/g, 'does not').replace(/didn't/g, 'did not')
+        .replace(/isn't/g, 'is not').replace(/aren't/g, 'are not').replace(/won't/g, 'will not')
+        .replace(/can't/g, 'cannot').replace(/i'm/g, 'i am').replace(/it's/g, 'it is')
+        .replace(/i'd/g, 'i would').replace(/we'd/g, 'we would').replace(/shouldn't/g, 'should not')
+        .replace(/[^a-z0-9çğıöşü\s]/gi, '').replace(/\s+/g, ' ').trim();
+    }
+
+    window.check4SkillAnswer = async function() {
+      if (!activeQuiz || activeQuiz.answered || activeQuiz.checking) return;
+      const item = activeQuiz.items[activeQuiz.idx];
+      const val = (document.getElementById('skill-input')?.value || '').trim();
+      if (!val) { showToast('Önce cevabını yaz veya mikrofonla söyle.'); return; }
+      const target = item.skill === 'write_en2tr' ? item.tr : item.en;
+      const tWords = normTxt(target).split(' ').filter(Boolean);
+      const uWords = normTxt(val).split(' ').filter(Boolean);
+      const matches = tWords.filter(w => uWords.includes(w)).length;
+      const ratio = tWords.length ? matches / tWords.length : 0;
+
+      let ok = ratio >= 0.72;
+      let exp = `Referans: "${target}" (Kelime eşleşmesi: %${Math.round(ratio * 100)})`;
+
+      // If API key exists and it's a translation task where exact string didn't match 95%, evaluate semantically with Gemini!
+      if ((state.settings.apiKey || '').trim() && ratio < 0.95 && (item.skill === 'write_tr2en' || item.skill === 'write_en2tr' || item.skill === 'speak_en')) {
+        activeQuiz.checking = true; render();
+        const schema = {
+          type: 'OBJECT',
+          properties: { isCorrect: { type: 'BOOLEAN' }, score: { type: 'NUMBER' }, feedbackTr: { type: 'STRING' }, naturalEn: { type: 'STRING' } },
+          required: ['isCorrect', 'score', 'feedbackTr', 'naturalEn']
+        };
+        try {
+          const direction = item.skill === 'write_en2tr' ? 'İngilizce → Türkçe' : 'Türkçe → İngilizce';
+          const g = await callGemini(
+            `Yön: ${direction}\nKaynak: "${item.skill === 'write_en2tr' ? item.en : item.tr}"\nReferans: "${target}"\nÖğrenci Cevabı: "${val}"\nAnlam ve gramer olarak kabul edilebilir mi? (70+ puan ise isCorrect=true). 1-2 cümle net Türkçe geri bildirim ve en doğal İngilizce hâlini yaz.`,
+            'Samimi ve net bir B2 İngilizce öğretmenisin.', schema
+          );
+          ok = !!g.isCorrect;
+          exp = `Puan: ${g.score}/100 — ${g.feedbackTr}\n✨ Doğal hâli: "${g.naturalEn || target}"`;
+        } catch (_) {}
+        activeQuiz.checking = false;
+      }
+
+      activeQuiz.answered = true; activeQuiz.lastOk = ok; activeQuiz.lastExp = exp;
+      state.totalAnswered++;
+      trackDailyTask('quiz', 1);
+      if (ok) { activeQuiz.score++; state.totalCorrect++; state.xp += 12; }
+      else {
+        const u = UNITS.find(x => x.id === item.unitId);
+        const cat = u ? u.errCat : 'Cümle Yapısı';
+        state.errorCategories[cat] = (state.errorCategories[cat] || 0) + 1;
+        if (!state.mistakes.some(m => m.en === item.en)) {
+          state.mistakes.unshift({ id: 'm_' + Date.now(), unitId: item.unitId, en: item.en, tr: item.tr, errCat: cat });
+        }
+      }
+      state.savedSession = activeQuiz; saveState(); render();
+    };
+
+    window.nextQuizQuestion = function() {
+      if (!activeQuiz) return;
+      if (activeQuiz.idx < activeQuiz.items.length - 1) {
+        activeQuiz.idx++; activeQuiz.answered = false;
+        state.savedSession = activeQuiz; saveState(); render();
+      } else {
+        const pct = Math.round((activeQuiz.score / activeQuiz.items.length) * 100);
+        if (activeQuiz.unitId) {
+          state.unitScores[activeQuiz.unitId] = Math.max(state.unitScores[activeQuiz.unitId] || 0, pct);
+          if (pct >= 70 && !state.completedUnits.includes(activeQuiz.unitId)) {
+            state.completedUnits.push(activeQuiz.unitId);
+            showToast(`🎉 Ünite tamamlandı (%${pct})!`);
+          }
+        }
+        const finalTitle = activeQuiz.title;
+        const finalScore = `${activeQuiz.score}/${activeQuiz.items.length} (%${pct})`;
+        state.savedSession = null; state.xp += 50; saveState(); activeQuiz = null;
+        openDialog('🏆 Oturum Tamamlandı!', `${finalTitle}\nSkorun: ${finalScore}\n+50 Bonus XP kazandın!`, [{ label: 'Harika!', cls: 'px-5 py-2.5 rounded-xl bg-emerald-500 text-white font-extrabold text-xs' }]);
+        render();
+      }
+    };
+
+    window.exitActiveQuiz = function() {
+      state.savedSession = activeQuiz; saveState(); activeQuiz = null;
+      showToast('⏸️ İlerlemen kaydedildi.'); render();
+    };
+
+    // =========================================================================
+    // 9. TAB 3: PRACTICE, B2 READING, B2 WRITING STUDIO, SHADOWING & BLITZ
+    // =========================================================================
+    window.gradePassage = async function() {
+      const val = (document.getElementById('passage-inp')?.value || '').trim();
+      if (!val) { showToast('Önce metnini yaz veya mikrofonla söyle.'); return; }
+      const p = PASSAGES.find(x => x.id === selectedPassageId) || PASSAGES[0];
+      const btn = document.getElementById('grade-passage-btn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Değerlendiriliyor...'; }
+      showToast('⏳ Analiz ediliyor...');
+      try {
+        const prompt = passageMode === 'summary'
+          ? `Orijinal İngilizce Metin: "${p.en}"\nÖğrencinin İngilizce B2 Özeti: "${val}"\nÖzeti 0-100 arası puanla; ana fikir kapsama, gramer ve B2 kelime/bağlaç kullanımına göre kısa Türkçe geri bildirim ver ve öğrencinin özetinin daha akıcı bir B2 sürümünü yaz.`
+          : `İngilizce Metin: "${p.en}"\nReferans Türkçe: "${p.tr}"\nÖğrenci Çevirisi: "${val}"\nÖğrencinin çevirisini 0-100 arası puanla ve cümle bazında kısa Türkçe geri bildirim ver.`;
+        const txt = await callGemini(prompt, 'Sen deneyimli bir B2 İngilizce öğretmenisin.');
+        passageEval = { text: txt, ref: p.tr };
+        trackDailyTask('write', 1);
+      } catch (e) {
+        passageEval = { text: `⚠️ Yapay zekâ yanıt veremedi (${e.message}). Referans çeviriyle karşılaştırabilirsin:`, ref: p.tr };
+      }
+      state.xp += 20; saveState(); render();
+      setTimeout(() => document.getElementById('passage-eval-box')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+    };
+
+    window.genAiPassage = async function() {
+      showToast('✨ Gemini yeni B2 günlük hayat metni yazıyor...');
+      const schema = {
+        type: 'OBJECT',
+        properties: { title: { type: 'STRING' }, en: { type: 'STRING' }, tr: { type: 'STRING' }, vocab: { type: 'ARRAY', items: { type: 'STRING' } } },
+        required: ['title', 'en', 'tr']
+      };
+      try {
+        const p = await callGemini('B2 seviyesinde, günlük hayattan veya modern iş/teknoloji/seyahat yaşamından 5-6 cümlelik akıcı bir İngilizce okuma parçası, doğal Türkçe çevirisi ve 4 adet "kelime (Türkçe)" biçiminde anahtar B2 ifadesi üret.', 'B2 İngilizce öğretmenisin.', schema);
+        const newP = { id: 'p_' + Date.now(), level: 'B2', title: '✨ ' + p.title, en: p.en, tr: p.tr, vocab: p.vocab || [] };
+        PASSAGES.unshift(newP);
+        selectedPassageId = newP.id; passageEval = null;
+        showToast('🎉 Yeni B2 metin eklendi!'); render();
+      } catch (e) { showToast('❌ ' + (e.message || 'Bağlantı kurulamadı.')); }
+    };
+
+    window.insertWritingHint = function(phrase) {
+      const ta = document.getElementById('writing-inp');
+      if (!ta) return;
+      const sep = ta.value && !ta.value.endsWith(' ') && !ta.value.endsWith('\n') ? ' ' : '';
+      ta.value += sep + phrase + ' ';
+      state.savedWritings[selectedWritingId] = ta.value;
+      updateWritingWordCount();
+      ta.focus();
+    };
+
+    window.updateWritingWordCount = function() {
+      const ta = document.getElementById('writing-inp');
+      const el = document.getElementById('writing-wc');
+      if (!ta || !el) return;
+      state.savedWritings[selectedWritingId] = ta.value;
+      const wc = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      const task = WRITING_TASKS.find(x => x.id === selectedWritingId) || WRITING_TASKS[0];
+      el.textContent = `${wc} / ${task.minWords}+ kelime`;
+      el.className = wc >= task.minWords ? 'text-[11px] font-extrabold text-emerald-600' : 'text-[11px] font-bold text-slate-400';
+    };
+
+    window.gradeWriting = async function() {
+      const ta = document.getElementById('writing-inp');
+      const val = (ta?.value || '').trim();
+      if (!val || val.split(/\s+/).length < 8) { showToast('Değerlendirme için en az birkaç cümle İngilizce yaz.'); return; }
+      const task = WRITING_TASKS.find(x => x.id === selectedWritingId) || WRITING_TASKS[0];
+      state.savedWritings[selectedWritingId] = val; saveState();
+      const btn = document.getElementById('grade-writing-btn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ B2 Kriterleriyle İnceleniyor...'; }
+      showToast('⏳ Yazın B2 kriterleriyle puanlanıyor...');
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          score: { type: 'NUMBER' },
+          cefrLevel: { type: 'STRING' },
+          strengthsTr: { type: 'STRING' },
+          fixesTr: { type: 'STRING' },
+          b2ModelRewrite: { type: 'STRING' }
+        },
+        required: ['score', 'cefrLevel', 'strengthsTr', 'fixesTr', 'b2ModelRewrite']
+      };
+      try {
+        const res = await callGemini(
+          `Yazma Görevi (${task.type}): ${task.prompt}\nHedef kalıplar: ${task.hints.join(', ')}\nÖğrencinin İngilizce Yazısı:\n"${val}"\n\nLütfen 0-100 puanla, tahmini CEFR seviyesini (A2/B1/B1+/B2/C1) belirle, güçlü yönleri (strengthsTr) ve gramer/doğallık düzeltmelerini (fixesTr) Türkçe yaz, ardından öğrencinin kendi fikirlerini koruyarak yazısının cilalanmış doğal B2 sürümünü (b2ModelRewrite) ver.`,
+          'Destekleyici ve titiz bir B2 İngilizce yazma koçusun.', schema
+        );
+        writingEval = res;
+        trackDailyTask('write', 1);
+        state.xp += 30; saveState();
+      } catch (e) {
+        writingEval = { score: 0, cefrLevel: '-', strengthsTr: '', fixesTr: `⚠️ Değerlendirme alınamadı: ${e.message}`, b2ModelRewrite: '' };
+      }
+      render();
+      setTimeout(() => document.getElementById('writing-eval-box')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+    };
+
+    window.runShadowMic = function() {
+      const it = SHADOW_ITEMS[shadowIdx % SHADOW_ITEMS.length];
+      toggleMic(null, null, 'sh-mic', (spoken) => {
+        const tW = normTxt(it.en).split(' ').filter(Boolean);
+        const sW = normTxt(spoken).split(' ').filter(Boolean);
+        let okCnt = 0;
+        const chips = tW.map(w => { const ok = sW.includes(w); if (ok) okCnt++; return { w, ok }; });
+        shadowRes = { pct: Math.round((okCnt / tW.length) * 100), chips, spoken };
+        trackDailyTask('shadow', 1); state.xp += 15; saveState(); render();
+      });
+    };
+
+    window.checkDictation = function() {
+      const it = SHADOW_ITEMS[shadowIdx % SHADOW_ITEMS.length];
+      const val = (document.getElementById('dict-inp')?.value || '').trim();
+      if (!val) { showToast('Duyduğunu yaz.'); return; }
+      const tW = normTxt(it.en).split(' ').filter(Boolean);
+      const sW = normTxt(val).split(' ').filter(Boolean);
+      let okCnt = 0;
+      const chips = tW.map(w => { const ok = sW.includes(w); if (ok) okCnt++; return { w, ok }; });
+      shadowRes = { pct: Math.round((okCnt / tW.length) * 100), chips, spoken: val };
+      trackDailyTask('shadow', 1); state.xp += 15; saveState(); render();
+    };
+
+    // 60s Blitz
+    function nextBlitzQ() {
+      const pool = [
+        ...(DECKS.b2_daily?.cards || []),
+        ...(DECKS.preps?.cards || []),
+        ...(DECKS.false_friends?.cards || []),
+        ...(DECKS.chunks?.cards || []),
+        ...(DECKS.phrasals?.cards || [])
+      ];
+      const correct = pool[Math.floor(Math.random() * pool.length)];
+      const wrongs = shuffle(pool.filter(x => x.id !== correct.id)).slice(0, 3);
+      return { correct, opts: shuffle([correct, ...wrongs]) };
+    }
+    window.startBlitz = function() {
+      blitzOn = true; blitzSec = 60; blitzPts = 0; blitzCombo = 0; blitzQ = nextBlitzQ(); render();
+      clearInterval(blitzTimer);
+      blitzTimer = setInterval(() => {
+        blitzSec--;
+        const el = document.getElementById('bl-sec'); if (el) el.textContent = blitzSec + 's';
+        if (blitzSec <= 0) stopBlitz(true);
+      }, 1000);
+    };
+    window.ansBlitz = function(id) {
+      if (!blitzOn) return;
+      if (id === blitzQ.correct.id) { blitzCombo++; blitzPts += 10 * Math.min(3, 1 + Math.floor(blitzCombo / 3)); }
+      else { blitzCombo = 0; showToast('❌ ' + blitzQ.correct.tr); }
+      blitzQ = nextBlitzQ(); render();
+    };
+    window.stopBlitz = function(fin = true) {
+      clearInterval(blitzTimer); blitzOn = false;
+      if (fin) {
+        if (blitzPts > state.blitzHigh) state.blitzHigh = blitzPts;
+        state.xp += Math.round(blitzPts / 4); saveState();
+        showToast(`⚡ Süre doldu! Skor: ${blitzPts}`);
+      }
+      render();
+    };
+
+    function renderPractice() {
+      if (activeQuiz) {
+        const item = activeQuiz.items[activeQuiz.idx];
+        const pct = Math.round(((activeQuiz.idx + 1) / activeQuiz.items.length) * 100);
+        if (activeQuiz.type === 'mcq') {
+          return `
+            <div class="flex items-center justify-between mb-3">
+              <button onclick="exitActiveQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">⏸️ Kaydet & Çık</button>
+              <span class="text-xs font-black text-indigo-600">${activeQuiz.idx + 1} / ${activeQuiz.items.length}</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full mb-4 overflow-hidden"><div class="bg-emerald-500 h-full transition-all" style="width:${pct}%"></div></div>
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border-2 border-slate-200 dark:border-slate-700 border-b-4">
+              <div class="text-[10px] font-extrabold uppercase text-slate-400 mb-1">${escHtml(activeQuiz.title)}</div>
+              <div class="text-base font-extrabold leading-snug mb-4">${escHtml(item.q)}</div>
+              <div class="space-y-2.5">
+                ${item.options.map((opt, i) => {
+                  const lbl = ['A', 'B', 'C', 'D'][i];
+                  let cls = 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+                  if (activeQuiz.answered) {
+                    if (opt === item.answer) cls = 'bg-emerald-500 text-white border-emerald-700';
+                    else cls = 'bg-slate-100 dark:bg-slate-900 opacity-60 border-slate-200 dark:border-slate-700';
+                  }
+                  return `
+                    <button onclick="selectMcqOption(${i})" ${activeQuiz.answered ? 'disabled' : ''} class="w-full p-3.5 rounded-2xl border-2 border-b-4 font-bold text-sm text-left flex items-center gap-3 btn-3d ${cls}">
+                      <span class="w-7 h-7 rounded-lg bg-black/10 flex items-center justify-center font-black text-xs">${lbl}</span>
+                      <span>${escHtml(opt)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${activeQuiz.answered ? `
+                <div class="mt-4 p-3.5 rounded-2xl text-xs font-semibold ${activeQuiz.lastOk ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200'}">
+                  <div class="font-extrabold mb-1">${activeQuiz.lastOk ? '✅ Doğru! (+10 XP)' : '❌ Yanlış (Hata Kumbarasına Eklendi)'}</div>
+                  <div>${escHtml(activeQuiz.lastExp)}</div>
+                </div>
+                <button onclick="nextQuizQuestion()" class="mt-3 w-full py-3.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm btn-3d border-b-4 border-emerald-700">DEVAM ET →</button>
+              ` : ''}
+            </div>
+            ${activeQuiz.unitId ? `<button onclick="generateGeminiMCQSet()" class="mt-3 w-full py-3 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-xs font-extrabold">✨ Gemini ile 10 Özgün Soru Üret</button>` : ''}
+          `;
+        } else {
+          const skLabels = {
+            write_tr2en: '✍️ Yazma (TR → EN)',
+            write_en2tr: '✍️ Yazma (EN → TR)',
+            speak_en: '🎤 Konuşma (Türkçe Gör, İngilizce Söyle)',
+            read_aloud: '📖 Sesli Okuma',
+            dictation: '🎧 Dinle ve Yaz (Dikte)'
+          };
+          const isEnMic = item.skill !== 'write_en2tr';
+          return `
+            <div class="flex items-center justify-between mb-3">
+              <button onclick="exitActiveQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">⏸️ Kaydet & Çık</button>
+              <span class="text-xs font-black text-emerald-600">${activeQuiz.idx + 1} / ${activeQuiz.items.length}</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full mb-4 overflow-hidden"><div class="bg-indigo-500 h-full transition-all" style="width:${pct}%"></div></div>
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border-2 border-slate-200 dark:border-slate-700 border-b-4">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold uppercase bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 px-2.5 py-1 rounded-full">${skLabels[item.skill]}</span>
+                ${item.tag ? `<span class="text-[10px] font-bold text-slate-400">${escHtml(item.tag)}</span>` : ''}
+              </div>
+              <div class="mt-3 mb-3">
+                ${item.skill === 'dictation' ? `
+                  <button onclick="speak('${escJs(item.en)}')" class="w-full py-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm">🔊 Cümleyi Dinle</button>
+                ` : `
+                  <p class="text-lg font-extrabold leading-snug">${item.skill === 'write_en2tr' || item.skill === 'read_aloud' ? makeTappable(item.en) : escHtml(item.tr)}</p>
+                `}
+              </div>
+              <textarea id="skill-input" rows="3" ${activeQuiz.answered ? 'disabled' : ''} placeholder="Cevabını yaz veya mikrofonla söyle..." class="w-full rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3 text-sm font-semibold"></textarea>
+              <div class="flex gap-2 mt-2.5">
+                <button id="sk-mic" onclick="toggleMic('skill-input', '${isEnMic ? state.settings.accent : 'tr-TR'}', 'sk-mic')" ${activeQuiz.answered ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 font-extrabold text-xs btn-3d border-b-4 border-slate-300 dark:border-slate-900">🎤 Sesle</button>
+                ${!activeQuiz.answered ? `<button onclick="check4SkillAnswer()" ${activeQuiz.checking ? 'disabled' : ''} class="flex-1 py-3 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm btn-3d border-b-4 border-emerald-700">${activeQuiz.checking ? '⏳ Anlam Analiz Ediliyor...' : 'KONTROL ET'}</button>` : ''}
+              </div>
+              ${activeQuiz.answered ? `
+                <div class="mt-4 p-3.5 rounded-2xl text-xs font-semibold whitespace-pre-line ${activeQuiz.lastOk ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200'}">
+                  <div class="font-extrabold mb-1">${activeQuiz.lastOk ? '✅ Harika! (+12 XP)' : '❌ Kontrol Et'}</div>
+                  <div>${escHtml(activeQuiz.lastExp)}</div>
+                </div>
+                <button onclick="nextQuizQuestion()" class="mt-3 w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm btn-3d border-b-4 border-indigo-800">DEVAM ET →</button>
+              ` : ''}
+            </div>
+          `;
+        }
+      }
+
+      const p = PASSAGES.find(x => x.id === selectedPassageId) || PASSAGES[0];
+      const wt = WRITING_TASKS.find(x => x.id === selectedWritingId) || WRITING_TASKS[0];
+      const savedDraft = state.savedWritings[wt.id] || '';
+      const wc = savedDraft.trim() ? savedDraft.trim().split(/\s+/).length : 0;
+      const sh = SHADOW_ITEMS[shadowIdx % SHADOW_ITEMS.length];
+
+      return `
+        <div class="grid grid-cols-5 gap-1 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-2xl mb-4">
+          ${[
+            { k: 'cumulative', l: '🔄 Karma' },
+            { k: 'passage', l: '📖 Okuma' },
+            { k: 'writing', l: '✍️ Yazma' },
+            { k: 'shadow', l: '🎙️ Gölge' },
+            { k: 'blitz', l: '⚡ 60s' }
+          ].map(t => `
+            <button onclick="practiceSub='${t.k}'; render();" class="py-2 rounded-xl text-[10px] font-extrabold ${practiceSub === t.k ? 'bg-white dark:bg-slate-900 shadow-xs text-emerald-600' : 'text-slate-500'}">${t.l}</button>
+          `).join('')}
+        </div>
+
+        ${practiceSub === 'cumulative' ? `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border-2 border-slate-200 dark:border-slate-700 border-b-4 space-y-4">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase bg-indigo-50 dark:bg-indigo-950 text-indigo-600 px-2.5 py-0.5 rounded-full">Kümülatif Tekrarsız Tekrar</span>
+              <h3 class="text-base font-black mt-1">Bitirdiğim Ünitelerden 30'luk Karma</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">1. üniteden seçtiğin üniteye kadar (B2 ek üniteler dahil) tamamen tekrarsız soru ve doğal cümle seti oluştur:</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div class="flex justify-between text-xs font-extrabold mb-2">
+                <span>Ünite Aralığı:</span>
+                <span class="text-emerald-600">1 → ${cumRangeEnd} (${UNITS[cumRangeEnd-1]?.code || ''})</span>
+              </div>
+              <input type="range" min="1" max="${UNITS.length}" value="${cumRangeEnd}" oninput="cumRangeEnd=Number(this.value); render();" class="w-full accent-emerald-500" />
+            </div>
+            <button onclick="startCumulative30('mcq')" class="w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-xs btn-3d border-b-4 border-indigo-800">📝 30'luk Karma A-B-C-D Sınavı</button>
+            <button onclick="startCumulative30('4skill')" class="w-full py-3.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-xs btn-3d border-b-4 border-emerald-700">🎯 30'luk 4 Becerili Karma (Yaz/Konuş/Oku/Dinle)</button>
+          </div>
+
+        ` : practiceSub === 'passage' ? `
+          <div class="space-y-3">
+            <div class="flex gap-2">
+              <select onchange="selectedPassageId=this.value; passageEval=null; render();" class="flex-1 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2.5 text-xs font-bold">
+                ${PASSAGES.map(x => `<option value="${x.id}" ${x.id === selectedPassageId ? 'selected' : ''}>${escHtml(x.title)}</option>`).join('')}
+              </select>
+              <button onclick="genAiPassage()" class="px-3.5 py-2.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-xs whitespace-nowrap">✨ Yeni B2</button>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">${p.level || 'B1'} • Kelimeye dokun-çevir</span>
+                <button onclick="speak(PASSAGES.find(x=>x.id===selectedPassageId).en)" class="px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 text-xs font-bold">🔊 Dinle</button>
+              </div>
+              <p class="text-sm font-semibold leading-relaxed bg-slate-50 dark:bg-slate-900 p-3.5 rounded-2xl">${makeTappable(p.en)}</p>
+              ${p.vocab && p.vocab.length ? `
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.vocab.map(v => `<span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">${escHtml(v)}</span>`).join('')}
+                </div>
+              ` : ''}
+              <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl">
+                <button onclick="passageMode='translate'; render();" class="py-1.5 rounded-lg text-[11px] font-extrabold ${passageMode==='translate' ? 'bg-white dark:bg-slate-800 text-emerald-600' : 'text-slate-400'}">🇹🇷 Türkçe Çeviri</button>
+                <button onclick="passageMode='summary'; render();" class="py-1.5 rounded-lg text-[11px] font-extrabold ${passageMode==='summary' ? 'bg-white dark:bg-slate-800 text-violet-600' : 'text-slate-400'}">🇬🇧 İngilizce B2 Özet</button>
+              </div>
+              <textarea id="passage-inp" rows="4" placeholder="${passageMode==='summary' ? 'Metni kendi cümlelerinle 2-3 cümlede İngilizce özetle...' : 'Metnin Türkçe çevirisini yaz veya sesle söyle...'}" class="w-full rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3 text-sm"></textarea>
+              <div class="flex gap-2">
+                <button id="pas-mic" onclick="toggleMic('passage-inp', '${passageMode==='summary' ? state.settings.accent : 'tr-TR'}', 'pas-mic')" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 font-extrabold text-xs btn-3d border-b-4 border-slate-300 dark:border-slate-900">🎤</button>
+                <button id="grade-passage-btn" onclick="gradePassage()" class="flex-1 py-3 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm btn-3d border-b-4 border-emerald-700">${passageMode==='summary' ? 'Özeti Puanla (B2)' : 'Çeviriyi Değerlendir'}</button>
+              </div>
+            </div>
+            ${passageEval ? `
+              <div id="passage-eval-box" class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-emerald-300 text-xs space-y-2">
+                <div class="font-extrabold text-emerald-600">📊 Değerlendirme:</div>
+                <div class="whitespace-pre-line leading-relaxed">${escHtml(passageEval.text)}</div>
+                <div class="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl"><b>Referans Türkçe:</b> ${escHtml(passageEval.ref)}</div>
+              </div>
+            ` : ''}
+          </div>
+
+        ` : practiceSub === 'writing' ? `
+          <div class="space-y-3">
+            <select onchange="selectedWritingId=this.value; writingEval=null; render();" class="w-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2.5 text-xs font-bold">
+              ${WRITING_TASKS.map(x => `<option value="${x.id}" ${x.id === selectedWritingId ? 'selected' : ''}>${escHtml(x.title)}</option>`).join('')}
+            </select>
+
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">${escHtml(wt.type)}</span>
+                <button onclick="writingGuideOpen=!writingGuideOpen; render();" class="text-[11px] font-extrabold text-indigo-600">${writingGuideOpen ? 'Rehberi Gizle ▲' : '📘 P.E.E.L. / Şablon ▼'}</button>
+              </div>
+              <p class="text-xs font-semibold leading-relaxed text-slate-700 dark:text-slate-200">${escHtml(wt.prompt)}</p>
+
+              ${writingGuideOpen ? `
+                <div class="bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl p-3 text-[11px] space-y-1 border border-indigo-200 dark:border-indigo-800">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300">P.E.E.L. B2 Paragraf & E-posta Formülü:</div>
+                  <div><b>1. Point:</b> Ana fikrini/amacını 1 net cümlede söyle.</div>
+                  <div><b>2. Explanation:</b> Nedenini açıkla (due to / since).</div>
+                  <div><b>3. Example:</b> Günlük somut örnek ver (For instance...).</div>
+                  <div><b>4. Link / Contrast:</b> However / That being said ile bağla.</div>
+                </div>
+              ` : ''}
+
+              <div>
+                <div class="text-[10px] font-bold text-slate-400 mb-1.5">B2 Hedef Kalıplar (Yazına eklemek için dokun):</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${wt.hints.map(h => `<button onclick="insertWritingHint('${escJs(h)}')" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-indigo-600 dark:text-indigo-300 active:scale-95">+ ${escHtml(h)}</button>`).join('')}
+                </div>
+              </div>
+
+              <textarea id="writing-inp" rows="6" oninput="updateWritingWordCount()" placeholder="İngilizce e-postanı veya paragrafını buraya yaz..." class="w-full rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3 text-sm leading-relaxed">${escHtml(savedDraft)}</textarea>
+              <div class="flex justify-between items-center">
+                <span id="writing-wc" class="${wc >= wt.minWords ? 'text-[11px] font-extrabold text-emerald-600' : 'text-[11px] font-bold text-slate-400'}">${wc} / ${wt.minWords}+ kelime</span>
+                <button onclick="document.getElementById('writing-inp').value=''; state.savedWritings[selectedWritingId]=''; updateWritingWordCount();" class="text-[11px] font-bold text-rose-500">Temizle</button>
+              </div>
+              <div class="flex gap-2">
+                <button id="wr-mic" onclick="toggleMic('writing-inp', state.settings.accent, 'wr-mic', () => updateWritingWordCount())" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 font-extrabold text-xs btn-3d border-b-4 border-slate-300 dark:border-slate-900">🎤</button>
+                <button id="grade-writing-btn" onclick="gradeWriting()" class="flex-1 py-3 rounded-2xl bg-violet-600 text-white font-extrabold text-sm btn-3d border-b-4 border-violet-800">✨ B2 Değerlendir & Cilala</button>
+              </div>
+            </div>
+
+            ${writingEval ? `
+              <div id="writing-eval-box" class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-violet-300 dark:border-violet-700 text-xs space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-violet-700 dark:text-violet-300 text-sm">📊 B2 Yazma Karnesi</span>
+                  <div class="flex gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black">${writingEval.score}/100</span>
+                    <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-black">${escHtml(writingEval.cefrLevel)}</span>
+                  </div>
+                </div>
+                ${writingEval.strengthsTr ? `<div class="bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-2xl"><b>✅ Güçlü Yönler:</b> ${escHtml(writingEval.strengthsTr)}</div>` : ''}
+                ${writingEval.fixesTr ? `<div class="bg-amber-50 dark:bg-amber-950/40 p-3 rounded-2xl"><b>🛠️ Düzeltme & İpuçları:</b> ${escHtml(writingEval.fixesTr)}</div>` : ''}
+                ${writingEval.b2ModelRewrite ? `
+                  <div class="bg-slate-50 dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
+                    <div class="flex justify-between items-center">
+                      <span class="font-extrabold text-indigo-600">✨ Senin Yazının Cilalanmış B2 Hâli:</span>
+                      <button onclick="speak('${escJs(writingEval.b2ModelRewrite)}')" class="px-2 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 font-bold">🔊</button>
+                    </div>
+                    <p class="leading-relaxed font-semibold">${makeTappable(writingEval.b2ModelRewrite)}</p>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+        ` : practiceSub === 'shadow' ? `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border-2 border-slate-200 dark:border-slate-700 border-b-4 text-center space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] font-extrabold uppercase bg-indigo-50 dark:bg-indigo-950 text-indigo-600 px-2.5 py-1 rounded-full">${escHtml(sh.tag)} (${(shadowIdx % SHADOW_ITEMS.length) + 1}/${SHADOW_ITEMS.length})</span>
+              <button onclick="shadowDictation=!shadowDictation; shadowRes=null; render();" class="text-xs font-extrabold text-amber-600">${shadowDictation ? '👁️ Gölgeleme Modu' : '🎧 Dikte (Gizle)'}</button>
+            </div>
+            ${shadowDictation ? `
+              <div class="py-6 bg-slate-50 dark:bg-slate-900 rounded-2xl text-xs font-bold text-slate-400">🎧 Metin gizli! Önce dinle, sonra duyduğunu aşağıya yaz.</div>
+            ` : `
+              <p class="text-lg font-extrabold leading-snug">${makeTappable(sh.en)}</p>
+              <p class="text-xs text-slate-500">${escHtml(sh.tr)}</p>
+            `}
+            <div class="flex justify-center gap-2">
+              <button onclick="speak(SHADOW_ITEMS[shadowIdx % SHADOW_ITEMS.length].en, 1.0)" class="px-4 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 font-extrabold text-xs">🔊 Normal</button>
+              <button onclick="speak(SHADOW_ITEMS[shadowIdx % SHADOW_ITEMS.length].en, 0.75)" class="px-4 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-600 font-extrabold text-xs">🐢 Yavaş</button>
+            </div>
+            ${shadowDictation ? `
+              <input id="dict-inp" placeholder="Duyduğun İngilizce cümleyi yaz..." class="w-full rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3 text-sm font-semibold" />
+              <button onclick="checkDictation()" class="w-full py-3 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm btn-3d border-b-4 border-emerald-700">Kontrol Et</button>
+            ` : `
+              <button id="sh-mic" onclick="runShadowMic()" class="w-20 h-20 mx-auto rounded-full bg-rose-500 text-white text-3xl flex items-center justify-center border-b-4 border-rose-700 shadow-lg btn-3d">🎤</button>
+            `}
+            ${shadowRes ? `
+              <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-3.5 text-left space-y-2">
+                <div class="flex justify-between text-xs font-black"><span>Eşleşme Skoru</span><span class="text-emerald-600">%${shadowRes.pct}</span></div>
+                <div class="flex flex-wrap gap-1">${shadowRes.chips.map(c => `<span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${c.ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${escHtml(c.w)}</span>`).join('')}</div>
+              </div>
+            ` : ''}
+            <button onclick="shadowIdx++; shadowRes=null; render();" class="w-full py-3 rounded-2xl bg-slate-800 text-white font-extrabold text-xs btn-3d border-b-4 border-slate-950">Sonraki Cümle →</button>
+          </div>
+
+        ` : `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border-2 border-slate-200 dark:border-slate-700 border-b-4 text-center">
+            ${!blitzOn ? `
+              <div class="text-4xl mb-2">⚡</div>
+              <h3 class="text-lg font-black">60 Saniye Refleks Hız Turu</h3>
+              <p class="text-xs text-slate-500 mt-1">B2 Kalıplar, Edatlar, False Friends ve Phrasal Verbs ile refleksini test et!</p>
+              <div class="mt-3 inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">🏆 Rekorun: ${state.blitzHigh}</div>
+              <button onclick="startBlitz()" class="mt-5 w-full py-3.5 rounded-2xl bg-amber-500 text-white font-extrabold text-sm btn-3d border-b-4 border-amber-700">BAŞLAT ⚡</button>
+            ` : `
+              <div class="flex justify-between items-center mb-4">
+                <span id="bl-sec" class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 font-black text-sm">${blitzSec}s</span>
+                <span class="text-xs font-extrabold text-amber-600">Kombo x${Math.min(3, 1 + Math.floor(blitzCombo / 3))}</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-black text-sm">${blitzPts}</span>
+              </div>
+              <div class="py-5 bg-slate-50 dark:bg-slate-900 rounded-2xl mb-4 text-lg font-black px-3">${escHtml(blitzQ.correct.en)}</div>
+              <div class="space-y-2">
+                ${blitzQ.opts.map(o => `<button onclick="ansBlitz('${o.id}')" class="w-full py-3 px-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 border-b-4 font-bold text-xs text-left btn-3d">${escHtml(o.tr)}</button>`).join('')}
+              </div>
+              <button onclick="stopBlitz(false)" class="mt-4 text-xs font-bold text-slate-400">Durdur</button>
+            `}
+          </div>
+        `}
+      `;
+    }
+
+    // =========================================================================
+    // 10. TAB 4: VOICE AI PARTNER (PERSISTENT HISTORY + B2 UPGRADER)
+    // =========================================================================
+    function initAiChat(forceReset = false) {
+      if (!forceReset && aiHistory.length > 0) return;
+      aiHintBox = '';
+      let starter = "Hello! I'm your personal English partner. How has your day been going so far? Feel free to talk about anything—I'll also show you B2-level upgrades for your sentences!";
+      if (aiMode === 'roleplay') {
+        const rp = ROLEPLAYS.find(r => r.id === aiRoleId) || ROLEPLAYS[0];
+        starter = rp.starter;
+      } else if (aiMode === 'unit') {
+        const u = UNITS.find(x => x.id === aiUnitId) || UNITS[0];
+        starter = `Hi! Let's practice ${u.code} (${u.title}) naturally in conversation. Try making a sentence about your own life using this structure!`;
+      }
+      aiHistory = [{ role: 'ai', en: starter, correction: '', feedbackTr: '', b2Upgrade: '' }];
+      state.savedAiHistory = aiHistory.slice(-30);
+      saveState();
+    }
+
+    function buildAiSystemPrompt() {
+      const mod = getActiveModule();
+      const topErrs = Object.entries(state.errorCategories).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(', ') || 'henüz yok';
+      let modeRule = `Kullanıcının hedefi B2 akıcılığı. Mevcut seviye: ${mod.level} (${mod.name}), bitirdiği ünite: ${state.completedUnits.length}/${UNITS.length}, en sık hataları: ${topErrs}. Doğal, sıcak sohbet et; cümlelerini anlaşılır ama B2 doğal ifadelerle zenginleştir.`;
+      if (aiMode === 'free') modeRule = 'Tam özgür, doğal B2-C1 günlük sohbet yap; her konuda samimi konuş.';
+      else if (aiMode === 'roleplay') {
+        const rp = ROLEPLAYS.find(r => r.id === aiRoleId) || ROLEPLAYS[0];
+        modeRule = `Rol yapma senaryosu: ${rp.name}. Rolünü gerçekçi ve doğal sürdür.`;
+      } else if (aiMode === 'unit') {
+        const u = UNITS.find(x => x.id === aiUnitId) || UNITS[0];
+        modeRule = `Sohbette doğal olarak "${u.code}: ${u.title}" (${u.formula}) yapısını kullan ve kullanıcıyı da kullanmaya teşvik et.`;
+      }
+      return `Sen kullanıcının samimi İngilizce konuşma koçusun. ${modeRule} Yanıtın kısa (1-3 cümle) ve sohbeti sürdüren doğal bir soru içersin.`;
+    }
+
+    window.sendAiMessage = async function(overrideText = null) {
+      const inp = document.getElementById('ai-inp');
+      const text = overrideText || (inp ? inp.value.trim() : '');
+      if (!text) return;
+      if (inp) inp.value = '';
+      aiHistory.push({ role: 'user', en: text });
+      aiHintBox = '';
+      aiLoading = true; render();
+
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          hasError: { type: 'BOOLEAN' },
+          correction: { type: 'STRING' },
+          feedbackTr: { type: 'STRING' },
+          b2Upgrade: { type: 'STRING' },
+          errorCategory: { type: 'STRING' },
+          replyEn: { type: 'STRING' }
+        },
+        required: ['hasError', 'correction', 'feedbackTr', 'b2Upgrade', 'replyEn']
+      };
+
+      try {
+        const ctx = aiHistory.slice(-8).map(m => `${m.role}: ${m.en}`).join('\n');
+        const res = await callGemini(
+          `Sohbet geçmişi:\n${ctx}\n\nKullanıcının son mesajını incele:\n1) Gramer veya kelime hatası varsa hasError=true yap, correction alanına doğrusunu, feedbackTr alanına 1 kısa Türkçe açıklama yaz.\n2) Cümle doğru olsa bile, b2Upgrade alanına kullanıcının söylediği fikrin bir anadili konuşurunun B2 seviyesinde söyleyeceği daha akıcı/doğal İngilizce hâlini yaz (zaten çok iyiyse boş bırak).\n3) replyEn ile sohbeti doğal biçimde sürdür.`,
+          buildAiSystemPrompt(), schema
+        );
+        aiHistory.push({
+          role: 'ai',
+          en: res.replyEn,
+          correction: res.hasError ? res.correction : '',
+          feedbackTr: res.hasError ? res.feedbackTr : '',
+          b2Upgrade: res.b2Upgrade || ''
+        });
+        if (res.hasError && res.correction) {
+          const cat = res.errorCategory || 'Cümle Yapısı';
+          state.errorCategories[cat] = (state.errorCategories[cat] || 0) + 1;
+          if (!state.mistakes.some(m => m.en === res.correction)) {
+            state.mistakes.unshift({ id: 'ai_' + Date.now(), unitId: aiMode === 'unit' ? aiUnitId : 1, en: res.correction, tr: res.feedbackTr, errCat: cat });
+          }
+        }
+        state.savedAiHistory = aiHistory.slice(-30);
+        trackDailyTask('chat', 1);
+        state.xp += 15; saveState();
+        speak(res.replyEn, null, () => {
+          if (aiHandsFree && currentTab === 'ai') {
+            setTimeout(() => toggleMic('ai-inp', state.settings.accent, 'ai-mic-btn', (t) => sendAiMessage(t)), 350);
+          }
+        });
+      } catch (e) {
+        aiHistory.push({ role: 'ai', en: "I couldn't reach Gemini right now. Please check your API key in Settings (⚙️)!", correction: 'Hata Detayı', feedbackTr: e.message || 'Bilinmeyen bağlantı hatası', b2Upgrade: '' });
+      } finally {
+        aiLoading = false; render();
+      }
+    };
+
+    window.askAiHint = async function() {
+      const last = [...aiHistory].reverse().find(m => m.role === 'ai');
+      if (!last) return;
+      aiHintBox = '💡 B2 ipucu hazırlanıyor...'; render();
+      try {
+        aiHintBox = await callGemini(`Partnerin son cümlesi: "${last.en}". Öğrencinin verebileceği 2 kısa, doğal B2 İngilizce cevap ve Türkçe anlamını yaz.`, 'Kısa ve net yaz.');
+      } catch (e) {
+        aiHintBox = 'Örnek: "To be honest, it has been a busy week, whereas weekends are much quieter." (Dürüst olmak gerekirse yoğun bir haftaydı, oysaki hafta sonları daha sakin.)';
+      }
+      render();
+    };
+
+    function renderAi() {
+      return `
+        <div class="grid grid-cols-4 gap-1 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-2xl mb-3">
+          ${[
+            { k: 'level', l: '🎯 Seviyem' },
+            { k: 'free', l: '🌍 Özgür' },
+            { k: 'roleplay', l: '🎭 Rol' },
+            { k: 'unit', l: '📘 Ünite' }
+          ].map(m => `
+            <button onclick="aiMode='${m.k}'; initAiChat(true); render();" class="py-2 rounded-xl text-[11px] font-extrabold ${aiMode === m.k ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-xs' : 'text-slate-500'}">${m.l}</button>
+          `).join('')}
+        </div>
+
+        ${aiMode === 'roleplay' ? `
+          <select onchange="aiRoleId=this.value; initAiChat(true); render();" class="w-full mb-3 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2 text-xs font-bold">
+            ${ROLEPLAYS.map(r => `<option value="${r.id}" ${r.id === aiRoleId ? 'selected' : ''}>${escHtml(r.name)}</option>`).join('')}
+          </select>
+        ` : aiMode === 'unit' ? `
+          <select onchange="aiUnitId=Number(this.value); initAiChat(true); render();" class="w-full mb-3 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2 text-xs font-bold">
+            ${UNITS.map(u => `<option value="${u.id}" ${u.id === aiUnitId ? 'selected' : ''}>${escHtml(u.code)}: ${escHtml(u.title)}</option>`).join('')}
+          </select>
+        ` : ''}
+
+        <div class="flex items-center justify-between bg-white dark:bg-slate-800 rounded-2xl px-3 py-2 border border-slate-200 dark:border-slate-700 mb-3 text-[11px] font-bold">
+          <button onclick="aiHandsFree=!aiHandsFree; render();" class="${aiHandsFree ? 'text-emerald-600' : 'text-slate-400'}">🔄 Eller Serbest: ${aiHandsFree ? 'Açık' : 'Kapalı'}</button>
+          <button onclick="askAiHint()" class="text-amber-600">💡 B2 İpucu</button>
+          <button onclick="initAiChat(true); render();" class="text-slate-400">↺ Temizle</button>
+        </div>
+
+        <div class="space-y-3 mb-4">
+          ${aiHistory.map((m, i) => m.role === 'ai' ? `
+            <div class="bg-white dark:bg-slate-800 rounded-3xl rounded-tl-md p-4 border-2 border-slate-200 dark:border-slate-700 space-y-2">
+              ${m.correction ? `
+                <div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-2xl p-2.5 text-xs">
+                  <div class="font-extrabold text-amber-800 dark:text-amber-300">🛠️ Düzeltme: ${escHtml(m.correction)}</div>
+                  <div class="text-slate-600 dark:text-slate-300 mt-0.5">${escHtml(m.feedbackTr)}</div>
+                </div>
+              ` : ''}
+              ${m.b2Upgrade ? `
+                <div class="bg-violet-50 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-800 rounded-2xl p-2.5 text-xs flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-violet-700 dark:text-violet-300">✨ B2 Seviyesinde Daha Doğal Hâli:</div>
+                    <div class="font-semibold mt-0.5">${makeTappable(m.b2Upgrade)}</div>
+                  </div>
+                  <button onclick="speak('${escJs(m.b2Upgrade)}')" class="px-2 py-1 rounded-lg bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-200 text-[10px] font-bold">🔊</button>
+                </div>
+              ` : ''}
+              <p class="text-sm font-bold leading-relaxed">${makeTappable(m.en)}</p>
+              <div class="flex gap-2 pt-1">
+                <button onclick="speak(aiHistory[${i}].en, 1.0)" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 text-[11px] font-bold">🔊 Dinle</button>
+                <button onclick="speak(aiHistory[${i}].en, 0.75)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-[11px] font-bold">🐢 Yavaş</button>
+              </div>
+            </div>
+          ` : `
+            <div class="bg-indigo-600 text-white rounded-3xl rounded-tr-md p-3.5 ml-10 text-sm font-bold">${escHtml(m.en)}</div>
+          `).join('')}
+        </div>
+
+        ${aiHintBox ? `<div class="mb-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-2xl p-3 text-xs whitespace-pre-line">${escHtml(aiHintBox)}</div>` : ''}
+
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-3 border-2 border-slate-200 dark:border-slate-700 border-b-4">
+          <div class="flex items-center gap-2">
+            <button id="ai-mic-btn" onclick="toggleMic('ai-inp', state.settings.accent, 'ai-mic-btn', (t) => sendAiMessage(t))" class="w-12 h-12 min-w-[48px] rounded-2xl bg-rose-500 text-white text-xl flex items-center justify-center border-b-4 border-rose-700 btn-3d">🎤</button>
+            <input id="ai-inp" onkeydown="if(event.key==='Enter') sendAiMessage()" placeholder="İngilizce konuş veya yaz..." class="flex-1 bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-3 text-xs font-semibold" />
+            <button onclick="sendAiMessage()" ${aiLoading ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-emerald-500 text-white font-extrabold text-xs btn-3d border-b-4 border-emerald-700">${aiLoading ? '...' : 'Gönder'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. TAB 5: TRUE SPACED REPETITION (SRS) FLASHCARDS & REPORT / AI COACH
+    // =========================================================================
+    function getDeckCards() {
+      const raw = activeDeck === 'custom' ? state.customCards : (DECKS[activeDeck]?.cards || []);
+      const q = (cardSearch || '').trim().toLowerCase();
+      if (!q) return raw;
+      return raw.filter(c => c.en.toLowerCase().includes(q) || c.tr.toLowerCase().includes(q) || (c.ex || '').toLowerCase().includes(q));
+    }
+
+    function pickSmartCard(cards, excludeId = null) {
+      if (!cards.length) return null;
+      const now = Date.now();
+      const pool = cards.length > 1 && excludeId ? cards.filter(c => c.id !== excludeId) : cards;
+
+      // Priority 1: Due for review (next <= now), oldest due first
+      const due = pool.filter(c => state.srs[c.id] && state.srs[c.id].next <= now)
+        .sort((a, b) => state.srs[a.id].next - state.srs[b.id].next);
+      if (due.length) return { card: due[0], status: 'due' };
+
+      // Priority 2: Never seen yet (new card)
+      const unseen = pool.filter(c => !state.srs[c.id]);
+      if (unseen.length) return { card: unseen[0], status: 'new' };
+
+      // Priority 3: All learned & not due yet -> pick the one coming due soonest
+      const soonest = [...pool].sort((a, b) => (state.srs[a.id]?.next || 0) - (state.srs[b.id]?.next || 0));
+      return { card: soonest[0], status: 'review' };
+    }
+
+    window.rateCard = function(id, quality) {
+      // Real SRS interval progression: 1 (Bilmiyorum -> 10 dk / 1 gün), 2 (Zorlandım -> 2-3 gün), 3 (Biliyorum -> 7 -> 14 -> 30 gün)
+      const prev = state.srs[id] || { days: 0, reps: 0 };
+      let nextDays = 1, nextMs = 86400000;
+      if (quality === 1) {
+        nextDays = 0;
+        nextMs = 10 * 60 * 1000; // 10 dakika sonra tekrar sor!
+      } else if (quality === 2) {
+        nextDays = Math.max(2, Math.round((prev.days || 1) * 1.5));
+        nextMs = nextDays * 86400000;
+      } else {
+        nextDays = prev.days >= 7 ? Math.min(45, Math.round(prev.days * 2.2)) : 7;
+        nextMs = nextDays * 86400000;
+      }
+      state.srs[id] = { days: nextDays, reps: (prev.reps || 0) + 1, next: Date.now() + nextMs };
+      trackDailyTask('srs', 1);
+      state.xp += 5; saveState();
+      cardFlipped = false;
+      const nextPick = pickSmartCard(getDeckCards(), id);
+      currentCardId = nextPick ? nextPick.card.id : null;
+      render();
+    };
+
+    window.skipCard = function() {
+      const cards = getDeckCards();
+      if (cards.length <= 1) return;
+      const idx = cards.findIndex(c => c.id === currentCardId);
+      const next = cards[(idx + 1) % cards.length];
+      currentCardId = next.id;
+      cardFlipped = false;
+      render();
+    };
+
+    window.addCustomCard = function() {
+      const en = (document.getElementById('cc-en')?.value || '').trim();
+      const tr = (document.getElementById('cc-tr')?.value || '').trim();
+      if (!en || !tr) { showToast('İngilizce ve Türkçe alanları doldur.'); return; }
+      state.customCards.unshift({ id: 'cc_' + Date.now(), en, tr, ex: '' });
+      currentCardId = state.customCards[0].id;
+      saveState(); showToast('⭐ Kart eklendi!'); render();
+    };
+
+    window.genCoachReport = async function() {
+      showToast('🧠 AI Koç raporun hazırlanıyor...');
+      const acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+      try {
+        const txt = await callGemini(
+          `Öğrenci hedefi: Gerçek B2 okuma, yazma ve konuşma akıcılığı. İstatistikler: Modül ${getActiveModule().id}, ${state.completedUnits.length}/${UNITS.length} ünite bitti, ${state.totalAnswered} soru (%${acc} doğruluk), ${Object.keys(state.srs).length} SRS kartı çalışıldı, seri ${state.streak} gün. Hata kategorileri: ${JSON.stringify(state.errorCategories)}. Kısa, motive edici Türkçe değerlendirme ve 3 maddelik somut haftalık B2 çalışma planı yaz.`,
+          'Sen kişisel B2 İngilizce koçusun.'
+        );
+        state.aiReport = { text: txt, date: new Date().toLocaleDateString('tr-TR') };
+      } catch (e) {
+        state.aiReport = {
+          text: `Genel doğruluk oranın %${acc}. Düzenli günlük görevlerle harika bir ritim yakalayabilirsin.\n1) Her gün 10 SRS kartı (özellikle B2 Günlük Hayat ve NGSL) tekrar et.\n2) Haftada 3 kez B2 Yazma Stüdyosunda kısa e-posta veya paragraf yaz.\n3) Sesli AI'da "B2 Seviyesinde Daha Doğal Hâli" önerilerini sesli tekrar et.`,
+          date: new Date().toLocaleDateString('tr-TR')
+        };
+      }
+      saveState(); render();
+    };
+
+    function renderCardsReport() {
+      const cards = getDeckCards();
+      const allDeckRaw = activeDeck === 'custom' ? state.customCards : (DECKS[activeDeck]?.cards || []);
+      const now = Date.now();
+      const dueInDeck = allDeckRaw.filter(c => state.srs[c.id] && state.srs[c.id].next <= now).length;
+      const learnedInDeck = allDeckRaw.filter(c => state.srs[c.id] && state.srs[c.id].days >= 2).length;
+
+      let curr = cards.find(c => c.id === currentCardId);
+      let status = 'new';
+      if (!curr) {
+        const picked = pickSmartCard(cards);
+        curr = picked ? picked.card : null;
+        status = picked ? picked.status : 'new';
+        currentCardId = curr ? curr.id : null;
+      } else {
+        const rec = state.srs[curr.id];
+        status = !rec ? 'new' : (rec.next <= now ? 'due' : 'review');
+      }
+
+      const acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+      const errs = Object.entries(state.errorCategories).sort((a, b) => b[1] - a[1]);
+      const maxE = errs[0]?.[1] || 1;
+      const statusBadge = status === 'due' ? '⏰ Tekrar Zamanı' : status === 'new' ? '✨ Yeni Kart' : '✅ Pekiştirme';
+
+      return `
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-2xl mb-4">
+          <button onclick="crSub='cards'; render();" class="py-2.5 rounded-xl text-xs font-extrabold ${crSub === 'cards' ? 'bg-white dark:bg-slate-900 text-emerald-600 shadow-xs' : 'text-slate-500'}">🗂️ Akıllı Kartlar (SRS)</button>
+          <button onclick="crSub='report'; render();" class="py-2.5 rounded-xl text-xs font-extrabold ${crSub === 'report' ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-xs' : 'text-slate-500'}">📊 Rapor & Hatalar</button>
+        </div>
+
+        ${crSub === 'cards' ? `
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3 pb-1">
+            ${Object.entries(DECKS).map(([k, d]) => `
+              <button onclick="activeDeck='${k}'; currentCardId=null; cardFlipped=false; cardSearch=''; render();" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border-2 ${activeDeck === k ? 'bg-emerald-500 text-white border-emerald-700' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${escHtml(d.name)}</button>
+            `).join('')}
+            <button onclick="activeDeck='custom'; currentCardId=null; cardFlipped=false; cardSearch=''; render();" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border-2 ${activeDeck === 'custom' ? 'bg-emerald-500 text-white border-emerald-700' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">⭐ Kişisel (${state.customCards.length})</button>
+          </div>
+
+          <!-- Deck SRS Stats + Search + Direction -->
+          <div class="grid grid-cols-3 gap-1.5 mb-3 text-center">
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-2 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-black text-rose-500">${dueInDeck}</div>
+              <div class="text-[9px] font-bold text-slate-400">Tekrar Bekleyen</div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-2 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-black text-emerald-500">${learnedInDeck}</div>
+              <div class="text-[9px] font-bold text-slate-400">Öğrenilen</div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-2 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-black text-indigo-500">${allDeckRaw.length}</div>
+              <div class="text-[9px] font-bold text-slate-400">Toplam Kart</div>
+            </div>
+          </div>
+
+          <div class="flex gap-1.5 mb-3">
+            <input value="${escHtml(cardSearch)}" oninput="cardSearch=this.value; currentCardId=null; cardFlipped=false; render();" placeholder="🔍 Bu destede kelime ara..." class="flex-1 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <button onclick="cardReverse=!cardReverse; cardFlipped=false; render();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-[11px] font-extrabold whitespace-nowrap">${cardReverse ? '🇹🇷→🇬🇧' : '🇬🇧→🇹🇷'}</button>
+          </div>
+
+          ${activeDeck === 'custom' ? `
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-700 mb-3 space-y-2">
+              <input id="cc-en" placeholder="İngilizce kelime/kalıp" class="w-full bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold" />
+              <input id="cc-tr" placeholder="Türkçe anlamı" class="w-full bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold" />
+              <button onclick="addCustomCard()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-white font-extrabold text-xs">+ Kişisel Kart Ekle</button>
+            </div>
+          ` : ''}
+
+          ${!curr ? `<div class="bg-white dark:bg-slate-800 rounded-3xl p-8 text-center text-xs text-slate-400">Eşleşen kart bulunamadı.</div>` : `
+            <div class="card-flip-wrap" onclick="cardFlipped=!cardFlipped; render();">
+              <div class="card-flip-inner relative min-h-[240px] cursor-pointer ${cardFlipped ? 'card-flipped' : ''}">
+                <div class="card-face absolute inset-0 bg-white dark:bg-slate-800 rounded-3xl p-6 border-2 border-slate-200 dark:border-slate-700 border-b-4 flex flex-col items-center justify-center text-center">
+                  <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 mb-3">${statusBadge} • Çevirmek için dokun</span>
+                  <div class="text-xl font-black leading-snug">${escHtml(cardReverse ? curr.tr : curr.en)}</div>
+                  ${!cardReverse ? `<button onclick="event.stopPropagation(); speak('${escJs(curr.en.split('(')[0].split('→')[0].trim())}');" class="mt-4 px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 text-xs font-bold">🔊 Dinle</button>` : ''}
+                </div>
+                <div class="card-face card-back absolute inset-0 bg-emerald-50 dark:bg-emerald-950/60 rounded-3xl p-6 border-2 border-emerald-400 border-b-4 flex flex-col items-center justify-center text-center">
+                  <span class="text-[10px] font-extrabold uppercase text-emerald-600 mb-2">Arka Yüz</span>
+                  <div class="text-lg font-black text-emerald-700 dark:text-emerald-300 leading-snug">${escHtml(cardReverse ? curr.en : curr.tr)}</div>
+                  ${curr.ex ? `<div class="text-xs text-slate-600 dark:text-slate-300 italic mt-3">"${escHtml(curr.ex)}"</div>` : ''}
+                  <button onclick="event.stopPropagation(); speak('${escJs(curr.ex && !curr.ex.startsWith('NGSL #') && !curr.ex.startsWith('V1:') ? curr.ex : curr.en.split('(')[0].split('→')[0].trim())}');" class="mt-3 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">🔊 Örneği Dinle</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4">
+              <button onclick="rateCard('${curr.id}', 1)" class="py-3 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 dark:border-rose-800 text-rose-600 font-extrabold text-[11px] btn-3d">😓 Bilmiyorum<div class="text-[9px] font-normal">10 dk sonra</div></button>
+              <button onclick="rateCard('${curr.id}', 2)" class="py-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border-2 border-amber-200 dark:border-amber-800 text-amber-600 font-extrabold text-[11px] btn-3d">🤔 Zorlandım<div class="text-[9px] font-normal">2–3 gün</div></button>
+              <button onclick="rateCard('${curr.id}', 3)" class="py-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-200 dark:border-emerald-800 text-emerald-600 font-extrabold text-[11px] btn-3d">😎 Biliyorum<div class="text-[9px] font-normal">7+ gün</div></button>
+            </div>
+            <button onclick="skipCard()" class="mt-2.5 w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold text-xs">Sonraki Karta Geç →</button>
+          `}
+
+        ` : `
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3 border-2 border-slate-200 dark:border-slate-700 text-center">
+              <div class="text-lg font-black text-emerald-500">%${acc}</div>
+              <div class="text-[10px] font-bold text-slate-400">Doğruluk</div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3 border-2 border-slate-200 dark:border-slate-700 text-center">
+              <div class="text-lg font-black text-indigo-500">${state.totalAnswered}</div>
+              <div class="text-[10px] font-bold text-slate-400">Soru</div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3 border-2 border-slate-200 dark:border-slate-700 text-center">
+              <div class="text-lg font-black text-amber-500">${Object.keys(state.srs).length}</div>
+              <div class="text-[10px] font-bold text-slate-400">SRS Kartı</div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-700 mb-4">
+            <h3 class="font-extrabold text-sm mb-3">📉 Hata Kategorileri</h3>
+            ${errs.length === 0 ? `<p class="text-xs text-slate-400 text-center py-2">Henüz hata kaydı yok.</p>` : errs.map(([c, n]) => `
+              <div class="mb-2">
+                <div class="flex justify-between text-xs font-bold mb-1"><span>${escHtml(c)}</span><span class="text-rose-500">${n}</span></div>
+                <div class="w-full bg-slate-100 dark:bg-slate-900 h-2 rounded-full overflow-hidden"><div class="bg-rose-500 h-full" style="width:${Math.round((n / maxE) * 100)}%"></div></div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-700 mb-4">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-extrabold text-sm">🔁 Hata Kumbarası (${state.mistakes.length})</h3>
+              ${state.mistakes.length ? `<button onclick="startWeaknessQuiz()" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-extrabold text-[11px]">🎯 Zayıf Nokta Testi</button>` : ''}
+            </div>
+            <div class="space-y-2 max-h-44 overflow-y-auto">
+              ${state.mistakes.slice(0, 12).map(m => `
+                <div class="bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl text-xs">
+                  <div class="font-extrabold text-rose-500 text-[10px]">${escHtml(m.errCat)}</div>
+                  <div class="font-bold">${escHtml(m.en)}</div>
+                  <div class="text-slate-500">${escHtml(m.tr)}</div>
+                </div>
+              `).join('') || '<p class="text-xs text-slate-400 text-center">Tertemiz! 🌟</p>'}
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-3xl p-4 border-b-4 border-slate-950">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="font-extrabold text-sm">🧠 B2 AI Koç Raporu</h3>
+              ${state.aiReport ? `<span class="text-[10px] text-slate-400">${escHtml(state.aiReport.date)}</span>` : ''}
+            </div>
+            ${state.aiReport ? `<p class="text-xs text-slate-200 whitespace-pre-line leading-relaxed mb-3">${escHtml(state.aiReport.text)}</p>` : `<p class="text-xs text-slate-400 mb-3">Performansını analiz edip haftalık B2 çalışma planı çıkar.</p>`}
+            <button onclick="genCoachReport()" class="w-full py-3 rounded-2xl bg-emerald-500 text-white font-extrabold text-xs btn-3d border-b-4 border-emerald-700">✨ AI Koç Raporu Oluştur</button>
+          </div>
+        `}
+      `;
+    }
+
+    // =========================================================================
+    // 12. SETTINGS MODAL & BACKUP
+    // =========================================================================
+    window.openSettingsModal = function() {
+      const s = state.settings;
+      document.getElementById('settings-body').innerHTML = `
+        <div class="space-y-2 bg-slate-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div class="font-extrabold text-sm">🔑 Google Gemini API Anahtarı</div>
+          <p class="text-[11px] text-slate-500">Anahtarın sadece kendi telefonunda saklanır. <b>aistudio.google.com</b> → Get API key.</p>
+          <input id="s-key" type="password" value="${escHtml(s.apiKey || '')}" placeholder="AQ... veya AIzaSy..." class="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold" />
+          <button id="s-test-btn" onclick="testGeminiKey()" class="w-full py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-xs">🔌 Bağlantıyı Test Et</button>
+          <div id="s-test-result" class="hidden rounded-xl p-2.5 text-[11px] font-bold break-words"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-slate-500">🗣️ Aksan</label>
+            <select id="s-accent" class="mt-1 w-full bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl p-2.5 font-bold">
+              <option value="en-US" ${s.accent === 'en-US' ? 'selected' : ''}>🇺🇸 Amerikan (US)</option>
+              <option value="en-GB" ${s.accent === 'en-GB' ? 'selected' : ''}>🇬🇧 İngiliz (UK)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-500">⚡ Ses Hızı</label>
+            <select id="s-rate" class="mt-1 w-full bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl p-2.5 font-bold">
+              <option value="0.75" ${s.rate == 0.75 ? 'selected' : ''}>0.75x Yavaş</option>
+              <option value="1" ${s.rate == 1 ? 'selected' : ''}>1.0x Normal</option>
+              <option value="1.15" ${s.rate == 1.15 ? 'selected' : ''}>1.15x Hızlı</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">
+          <span>🔓 Özgür Gezinti (Tüm 32 Üniteyi Aç)</span>
+          <input id="s-free" type="checkbox" ${s.freeRoam ? 'checked' : ''} class="w-5 h-5 accent-emerald-500" />
+        </label>
+
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <label class="flex items-center gap-2 font-bold">
+            <input id="s-pin-on" type="checkbox" ${s.pinEnabled ? 'checked' : ''} class="w-5 h-5 accent-emerald-500" />
+            <span>🔒 4 Haneli PIN Kilidi</span>
+          </label>
+          <input id="s-pin" type="password" inputmode="numeric" maxlength="4" value="${escHtml(s.pinCode || '')}" placeholder="1234" class="w-20 text-center bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-xl py-1.5 font-black tracking-widest" />
+        </div>
+
+        <button onclick="saveSettingsForm()" class="w-full py-3.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm btn-3d border-b-4 border-emerald-700">Ayarları Kaydet</button>
+
+        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-[11px] text-slate-500">
+          <b>📦 Yüklü Hafıza (data.js):</b> Sürüm ${DATA ? DATA.version : 'YOK'} • ${UNITS.length} Ünite • ${Object.values(DECKS).reduce((s, d) => s + d.cards.length, 0)} Kart • ${Object.keys(MINI_DICT).length} Çevrimdışı Sözlük Kelimesi
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button onclick="exportJson()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">📥 Yedekle</button>
+          <label class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-center cursor-pointer">📤 Yükle<input type="file" accept=".json" onchange="importJson(event)" class="hidden" /></label>
+          <button onclick="resetAllProgress()" class="px-3 py-2.5 rounded-xl bg-rose-100 text-rose-600 font-bold">🗑️</button>
+        </div>
+      `;
+      document.getElementById('settings-modal').classList.remove('hidden');
+    };
+    window.closeSettingsModal = function() { document.getElementById('settings-modal').classList.add('hidden'); };
+
+    window.saveSettingsForm = function() {
+      const pinOn = document.getElementById('s-pin-on').checked;
+      const pin = document.getElementById('s-pin').value.trim();
+      if (pinOn && !/^\d{4}$/.test(pin)) { showToast('PIN kilidi için 4 haneli rakam gir.'); return; }
+      state.settings.apiKey = document.getElementById('s-key').value.trim();
+      activeGeminiModel = null; discoveredModelsCache = null;
+      state.settings.accent = document.getElementById('s-accent').value;
+      state.settings.rate = Number(document.getElementById('s-rate').value);
+      state.settings.freeRoam = document.getElementById('s-free').checked;
+      state.settings.pinEnabled = pinOn;
+      state.settings.pinCode = pin;
+      saveState(); closeSettingsModal(); render();
+      showToast('✅ Ayarlar kaydedildi!');
+    };
+
+    window.testGeminiKey = async function() {
+      state.settings.apiKey = (document.getElementById('s-key')?.value || '').trim();
+      activeGeminiModel = null; discoveredModelsCache = null;
+      saveState();
+      const btn = document.getElementById('s-test-btn');
+      const box = document.getElementById('s-test-result');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Modeller taranıyor ve test ediliyor...'; }
+      if (box) {
+        box.className = 'rounded-xl p-2.5 text-[11px] font-bold bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 break-words';
+        box.textContent = '🔌 Google sunucusuyla bağlantı kuruluyor...';
+      }
+      try {
+        await callGemini('Say OK', 'Reply OK only.');
+        const okMsg = `✅ Bağlantı başarılı! Aktif model: ${activeGeminiModel}`;
+        if (box) {
+          box.className = 'rounded-xl p-2.5 text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 break-words';
+          box.textContent = okMsg;
+        }
+        showToast(okMsg);
+      } catch (e) {
+        const errMsg = `❌ Hata: ${e?.message || 'Bağlantı kurulamadı.'}`;
+        if (box) {
+          box.className = 'rounded-xl p-2.5 text-[11px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 break-words';
+          box.textContent = errMsg;
+        }
+        showToast(errMsg);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔌 Bağlantıyı Test Et'; }
+      }
+    };
+
+    window.exportJson = function() {
+      const a = document.createElement('a');
+      a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+      a.download = `grameryolu-pro-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast('📥 Yedek indirildi.');
+    };
+
+    window.importJson = function(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(ev.target.result) };
+          saveState(); closeSettingsModal(); render(); showToast('✅ Yedek yüklendi!');
+        } catch (err) { showToast('Geçersiz yedek dosyası.'); }
+      };
+      r.readAsText(f);
+    };
+
+    window.resetAllProgress = function() {
+      openDialog('İlerlemeyi Sıfırla', 'Tüm XP, ünite skorları ve hata kumbaran silinecek. API anahtarın korunacak. Emin misin?', [
+        { label: 'Vazgeç' },
+        { label: 'Sıfırla', cls: 'px-4 py-2.5 rounded-xl bg-rose-500 text-white font-extrabold text-xs', fn: () => {
+          const keep = state.settings;
+          state = structuredClone(DEFAULT_STATE); state.settings = keep;
+          aiHistory = []; saveState(); closeSettingsModal(); render(); showToast('İlerleme sıfırlandı.');
+        }}
+      ]);
+    };
+
+    // =========================================================================
+    // 13. RENDER & BOOT
+    // =========================================================================
+    function render() {
+      const main = document.getElementById('main-content');
+      if (!DATA) {
+        main.innerHTML = `
+          <div class="bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-300 dark:border-rose-800 rounded-3xl p-6 text-center space-y-3 mt-6">
+            <div class="text-4xl">📦</div>
+            <h2 class="text-base font-black text-rose-700 dark:text-rose-300">data.js Dosyası Bulunamadı!</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">GramerYolu v2 artık iki dosyadan oluşuyor. Lütfen <b>data.js</b> dosyasını da GitHub depona <b>index.html</b> ile aynı klasöre yükleyip sayfayı yenile.</p>
+          </div>`;
+        return;
+      }
+      if (currentTab === 'home') main.innerHTML = renderHome();
+      else if (currentTab === 'roadmap') main.innerHTML = renderRoadmap();
+      else if (currentTab === 'practice') main.innerHTML = renderPractice();
+      else if (currentTab === 'ai') main.innerHTML = renderAi();
+      else if (currentTab === 'cards_report') main.innerHTML = renderCardsReport();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkDailyReset();
+      applyTheme();
+      updateHeader();
+      const ua = navigator.userAgent || '';
+      if (/WhatsApp|FBAN|FBAV|Instagram/i.test(ua)) document.getElementById('inapp-warning').classList.remove('hidden');
+      if (state.settings.pinEnabled && state.settings.pinCode) document.getElementById('pin-overlay').classList.remove('hidden');
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
